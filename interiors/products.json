@@ -159,27 +159,6 @@
   "note": "Ссылка на раздел; 3 100–5 700 ₽. Проект: 350–450 м³/ч, выброс через стену."
  },
  {
-  "id": "dishwasher",
-  "variant": [
-   "A",
-   "B",
-   "C"
-  ],
-  "room": "гостиная",
-  "role": "посудомойка 45 см",
-  "name": "DB43ED7BS1, 10 комплектов",
-  "brand": "Tuvio",
-  "w": 0.45,
-  "d": null,
-  "h": null,
-  "price_rub": 22348,
-  "price_date": "2026-12-24",
-  "url": "https://market.yandex.ru/catalog--posudomoechnye-mashiny-shirinoi-45-sm/54956/list?glfilter=4922807%3A45%7E45",
-  "status": "unverified",
-  "diy": false,
-  "note": "ВАЖНО: готовый набор 2,6 м занимает всю стену 2,65 — под машину надо заменить один нижний модуль. На зиму сливать воду."
- },
- {
   "id": "table-a",
   "variant": [
    "A",

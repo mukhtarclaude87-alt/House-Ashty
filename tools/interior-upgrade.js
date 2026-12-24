@@ -192,7 +192,7 @@
     #insHint{font-size:12.5px;padding:5px 12px;border-radius:8px;transition:opacity .5s} #insFade{position:absolute;inset:0;background:#14100c;opacity:0;pointer-events:none;transition:opacity .28s;z-index:4;display:grid;place-items:center;color:#e9dcc6;font-size:15px}
     #insFade.on{opacity:1} #insPad{position:absolute;left:22px;bottom:138px;width:104px;height:104px;border-radius:50%;display:none;z-index:6;touch-action:none;opacity:.85} #insPad i{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:var(--accent)}
     @media (pointer:coarse){.ins #insPad{display:block}} .ins .top .show,.ins #summary{display:none} .ins #labels{display:none}
-    @media (max-width:720px){.ins .modes{bottom:calc(118px + env(safe-area-inset-bottom,0px))} .ins #ins{bottom:calc(10px + env(safe-area-inset-bottom,0px))} .ins #viewSeg{display:none} #insPad{bottom:190px} .ins #card{bottom:calc(230px + env(safe-area-inset-bottom,0px))}}`;
+    @media (max-width:720px){.ins .modes{bottom:calc(118px + env(safe-area-inset-bottom,0px))} .ins #ins{bottom:calc(10px + env(safe-area-inset-bottom,0px))} .ins #viewSeg{display:none} #insPad{bottom:190px} .ins #card{top:62px;bottom:auto}}`;
   document.head.append(css);
   const app = $('#app'), el = document.createElement('div'); el.id = 'ins';
   const touch = matchMedia('(pointer:coarse)').matches;
@@ -228,7 +228,7 @@
     $('#card').hidden = true; requestAnimationFrame(() => fade.classList.remove('on'));
   };
   const leave = () => {
-    if (!inside) return; inside = false; tok++; app.classList.remove('ins'); document.body.classList.remove('ins'); fade.classList.remove('on'); controls.update = upd; controls.enabled = true; camera.fov = orig.fov; camera.near = orig.near; camera.updateProjectionMatrix(); keys = {}; cur = null;
+    if (!inside) return; inside = false; tok++; $('#card').hidden = true; app.classList.remove('ins'); document.body.classList.remove('ins'); fade.classList.remove('on'); controls.update = upd; controls.enabled = true; camera.fov = orig.fov; camera.near = orig.near; camera.updateProjectionMatrix(); keys = {}; cur = null;
     window.__visual?.refresh(); relight();
   };
   $('#modeSeg').addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.mode === 'inside') { if (!cur) enter(0); } else { const was = inside; leave(); if (was && state.mode === 'facade') V.setView('house'); relight(); } });

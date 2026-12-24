@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1164 754" font-family="Arial, sans-serif" fill="#1d2324"><rect width="100%" height="100%" fill="#fff"/><text x="24" y="34" font-size="24" font-weight="700">4. Полы и отделка</text><text x="24" y="58" font-size="15" fill="#6d7472">Площади — из модели. Одинаковая схема для трёх вариантов, меняются цвет и фактура.</text><g transform="translate(0,44)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1164 754" font-family="Arial, sans-serif" fill="#1d2324"><rect width="100%" height="100%" fill="#fff"/><text x="24" y="34" font-size="24" font-weight="700">4. Полы и отделка</text><text x="24" y="58" font-size="15" fill="#6d7472">Площади — из модели. Дом зимой стоит холодным, поэтому везде керамогранит на эластичном клее.</text><g transform="translate(0,44)">
 <rect x="61.5" y="233.7" width="705.2" height="299.3" rx="0" fill="#e3cda8" stroke="none" stroke-width="0" />
 <rect x="270.6" y="82.0" width="266.5" height="184.5" rx="0" fill="#e3cda8" stroke="none" stroke-width="0" />
 <rect x="774.9" y="82.0" width="328.0" height="451.0" rx="0" fill="#e3cda8" stroke="none" stroke-width="0" />
@@ -91,9 +91,9 @@
 <rect x="766.7" y="233.7" width="8.2" height="65.6" rx="0" fill="#fff" stroke="none" stroke-width="0" />
 <line x1="774.9" y1="299.3" x2="836.4" y2="299.3" stroke="#6d7472" stroke-width="1.6" stroke-dasharray=""/>
 <path d="M836.4 299.3 A61.5 61.5 0 0 0 774.9 237.8" fill="none" stroke="#6d7472" stroke-dasharray="4 3"/>
-<rect x="766.7" y="397.7" width="8.2" height="65.6" rx="0" fill="#fff" stroke="none" stroke-width="0" />
-<line x1="774.9" y1="397.7" x2="836.4" y2="397.7" stroke="#6d7472" stroke-width="1.6" stroke-dasharray=""/>
-<path d="M836.4 397.7 A61.5 61.5 0 0 1 774.9 459.2" fill="none" stroke="#6d7472" stroke-dasharray="4 3"/>
+<rect x="766.7" y="315.7" width="8.2" height="65.6" rx="0" fill="#fff" stroke="none" stroke-width="0" />
+<line x1="774.9" y1="315.7" x2="836.4" y2="315.7" stroke="#6d7472" stroke-width="1.6" stroke-dasharray=""/>
+<path d="M836.4 315.7 A61.5 61.5 0 0 1 774.9 377.2" fill="none" stroke="#6d7472" stroke-dasharray="4 3"/>
 <text x="500.2" y="595.3" font-size="14" fill="#6d7472" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">река ↓</text>
 <text x="254.2" y="41.8" font-size="14" fill="#6d7472" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">гора ↑</text>
 <text x="26.2" y="451.8" font-size="14" fill="#6d7472" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke" transform="rotate(-90 26.2 446.9)">терраса</text>
@@ -109,16 +109,14 @@
 <text x="828.2" y="520.3" font-size="13" fill="#6d7472" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">10,8 м²</text>
 <text x="873.3" y="202.0" font-size="15" fill="#1d2324" text-anchor="middle" font-weight="700" stroke="#fff" stroke-width="3" paint-order="stroke">Детская</text>
 <text x="873.3" y="219.4" font-size="13" fill="#6d7472" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">10,8 м²</text>
-<line x1="762.6" y1="533.0" x2="762.6" y2="440.3" stroke="#b4472a" stroke-width="7" stroke-dasharray=""/>
-<text x="692.9" y="504.8" font-size="13" fill="#b4472a" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">негорючая стена</text>
-<text x="692.9" y="518.7" font-size="13" fill="#b4472a" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">и лист под печь</text>
-<line x1="762.6" y1="437.1" x2="762.6" y2="303.4" stroke="#a9835a" stroke-width="7" stroke-dasharray=""/>
-<text x="692.9" y="373.6" font-size="13" fill="#7d5c37" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">акцент за ТВ</text>
+<line x1="762.6" y1="533.0" x2="762.6" y2="414.1" stroke="#b4472a" stroke-width="7" stroke-dasharray=""/>
+<text x="692.9" y="484.2" font-size="13" fill="#b4472a" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">негорючая стена</text>
+<text x="692.9" y="498.2" font-size="13" fill="#b4472a" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">и пол у печи</text>
 <line x1="680.6" y1="85.3" x2="766.7" y2="85.3" stroke="#5f7a62" stroke-width="7" stroke-dasharray=""/>
 <line x1="545.3" y1="114.0" x2="627.3" y2="114.0" stroke="#5f7a62" stroke-width="7" stroke-dasharray=""/>
 <text x="504.3" y="31.3" font-size="12" fill="#1d2324" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke"></text>
-<text x="451.0" y="423.4" font-size="15" fill="#6b4d28" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">SPC 34 кл., доска вдоль дома, 58 м²</text>
-<text x="938.9" y="427.6" font-size="15" fill="#6b4d28" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">SPC</text>
+<text x="451.0" y="423.4" font-size="15" fill="#6b4d28" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">керамогранит под дуб 20×120, 58 м²</text>
+<text x="938.9" y="427.6" font-size="15" fill="#6b4d28" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">керамогранит</text>
 <text x="164.0" y="115.2" font-size="13" fill="#1d2324" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">керамогранит R10, 10 м²</text>
-<text x="24" y="650" font-size="13.5">Зелёная линия — акцентная плитка (душ, стена унитаза). Стены санузлов: плитка до 1,2 м в туалете, до потолка в душе; гидроизоляция пола и душа обязательна.</text><text x="24" y="670" font-size="13.5">SPC — только с допуском на водяной пол и на холод: у найденных марок нижний предел от +5 до +18 °C. Если дом зимой стоит неотапливаемым — керамогранит.</text>
+<text x="24" y="650" font-size="13.5">Зелёная линия — акцентная плитка (душ, стена унитаза). Стены санузлов: плитка до 1,2 м в туалете, до потолка в душе; гидроизоляция пола и душа обязательна.</text><text x="24" y="670" font-size="13.5">Основание под плитку — жёсткий чёрный пол без прогиба, шов у каждой стены 8–10 мм и деформационный шов в дверях.</text>
 </g></svg>
