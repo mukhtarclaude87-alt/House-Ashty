@@ -37,7 +37,7 @@ figure{break-inside:avoid}figcaption{font-size:10.5pt;padding-top:1.5mm}ul{margi
 .cover{page:cover;height:209mm;background:var(--deep);color:#f4f1ea;overflow:hidden}.cover img{height:150mm;object-fit:cover}.cover div{display:grid;grid-template-columns:1fr 1fr;gap:12mm;padding:12mm 16mm;align-items:start}.cover h1{font-size:27pt}.cover p{font-size:13pt;margin:0}
 .c2{display:grid;grid-template-columns:1fr 1fr;gap:4mm 6mm}.c2 img{height:71mm;object-fit:cover}.tall2 img{height:78mm}.c2 img[src*="wash"]{object-fit:contain;object-position:left}
 .wet{display:flex;gap:10mm}.wet img{height:165mm;width:auto}
-.diy .st{font-size:12pt;line-height:1.4;grid-template-columns:140mm 1fr}
+.diy img[src*="-wc"]{height:146mm;width:auto}.diy .st{font-size:12pt;line-height:1.4;grid-template-columns:140mm 1fr}
 .plan img{height:172mm;object-fit:contain}.toc{padding-left:2.2em;columns:2;column-gap:14mm;font-size:13pt;margin-top:6mm}.toc li{margin:0 0 3.2mm;break-inside:avoid}
 .stp h2{font-size:18pt;margin-bottom:3.5mm}.st{display:grid;grid-template-columns:118mm 1fr;gap:8mm;font-size:9.5pt;line-height:1.31}.st figcaption{font-size:9pt}
 .st figure+figure{margin-top:2.5mm;display:grid;grid-template-columns:62mm 1fr;grid-template-rows:auto 1fr;gap:0 4mm;break-inside:avoid}.st figure+figure img{grid-row:1/3}.st figure+figure figcaption{padding:0}.st .leg{color:inherit;padding-left:1.5em;font-size:8.6pt;margin:0;line-height:1.3}
@@ -48,6 +48,9 @@ table{font-size:9.5pt}.dec table{font-size:11pt}td,th{padding:1.5mm 3mm 1.5mm 0}
     document.head.append(st);
   });
   await p.evaluate(() => Promise.all([document.fonts.ready, ...[...document.images].map(i => (i.loading = 'eager', i.decode()))]));
+  // лист, который чуть не помещается, уменьшаем, а не рвём на два
+  await p.emulateMedia({ media: 'print' }); await p.setViewportSize({ width: 1032, height: 700 }); await p.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => 0))));
+  await p.evaluate(() => { for (const e of document.querySelectorAll('.stp,.zim')) for (let z = 1; z > .8 && e.getBoundingClientRect().height > 690; ) { z -= .02; e.style.zoom = z; } });
   await p.pdf({ path: d + '/dizayn-proekt.pdf', preferCSSPageSize: true, printBackground: true, displayHeaderFooter: true, headerTemplate: '<i></i>', footerTemplate: '<div style="font:8px Arial;color:#777;width:100%;text-align:right;padding-right:12mm"><span class="pageNumber"></span></div>' });
   await b.close();
 })();

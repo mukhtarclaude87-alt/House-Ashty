@@ -9,13 +9,13 @@ import crafts as K
 # вид: камера, куда смотрит, объектив, сдвиг, отсечение ближней плоскостью, экспозиция
 VIEWS = {
     "living":  dict(cam=(2.1, .55, 1.4), look=(-5.2, -2.3), lens=18.5, shift=-.055),
-    "kitchen": dict(cam=(-2.95, -1.75, 1.42), look=(-2.3, 2.6), lens=22, shift=-.06),
+    "kitchen": dict(cam=(-2.8, -.45, 1.42), look=(-2.3, 2.6), lens=17.5, shift=-.06),
     "dining":  dict(cam=(-6.1, .3, 1.42), look=(-3.0, -2.75), lens=19, shift=-.07),
     "craft":   dict(cam=(-2.75, -2.05, 1.45), look=(-4.95, .5), lens=21, shift=-.01),
-    "stove":   dict(cam=(-3.35, .1, 1.3), look=(2.2, -1.75), lens=23, shift=-.06),
+    "stove":   dict(cam=(-1.75, .3, 1.35), look=(2.2, -1.45), lens=20, shift=-.06),
     "bed":     dict(cam=(2.62, -2.5, 1.38), look=(5.2, -.5), lens=18.5, shift=-.09),
     "kids":    dict(cam=(2.36, .95, 1.5), look=(6.3, 1.42), lens=19, shift=-.09, clip=.68),
-    "hall":    dict(cam=(-6.62, 1.42, 1.4), look=(-4.35, 1.22), lens=18.5, shift=-.07, clip=.62),
+    "hall":    dict(cam=(-6.62, 1.6, 1.4), look=(-4.35, .98), lens=16.5, shift=-.15, clip=.62),
     "shower":  dict(cam=(1.5, .52, 1.42), look=(1.36, 2.6), lens=18.5, shift=-.08, clip=.56, portrait=True),
     "wc":      dict(cam=(.07, .3, 1.35), look=(.03, 2.6), lens=23.5, shift=-.07, clip=.75, portrait=True),
 }
@@ -254,7 +254,7 @@ def light(view):
         c = dict(hall=(-5.1, 1.6), shower=(1.4, 1.75), wc=(.05, 1.6))[view]; l = bpy.data.lights.new("л", "AREA"); l.size = .7; l.energy = dict(hall=55, shower=42, wc=26)[view]; l.color = (1, .86, .70); o = bpy.data.objects.new("л", l); bpy.context.scene.collection.objects.link(o); o.location = (*c, 2.55); o.visible_camera = False; o.visible_glossy = False
 
 
-EXPO = dict(craft=-.75, living=-1.35, kitchen=-.6, dining=-1.4, stove=-1.3, bed=-1.2, kids=1.05, hall=-.1, shower=.2, wc=.3)
+EXPO = dict(craft=-.75, living=-1.35, kitchen=-.3, dining=-1.4, stove=-1.3, bed=-1.2, kids=1.05, hall=-.1, shower=.2, wc=.3)
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--exp", required=True); a.add_argument("--var", default="A"); a.add_argument("--views", default="living"); a.add_argument("--out", default="."); a.add_argument("--q", default="draft"); a.add_argument("--ev", type=float); A = a.parse_args()
