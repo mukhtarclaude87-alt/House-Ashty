@@ -218,5 +218,5 @@ if __name__ == "__main__":
         c = camera(V["cam"], (*V["look"], 0), V["lens"], V["shift"]); c.data.clip_start = V.get("clip", .05)
         W, H, S = dict(quick=(560, 315, 24), draft=(720, 405, 40), mid=(1200, 675, 72), final=(1440, 810, 28))[A.q]
         if V.get("portrait"): W, H = H, int(H * 1.25)
-        render(os.path.join(A.out, f"{A.var}-{v}.{'jpg' if A.q == 'final' else 'png'}"), W, H, S, EXPO[v] if A.ev is None else A.ev, noise=.03 if A.q != "final" else .04)
+        render(os.path.join(A.out, f"{A.var}-{v}.{'jpg' if A.q == 'final' else 'png'}"), W, H, S, EXPO[v] + (v == "kids") * dict(A=0, B=.5, C=1.)[A.var] if A.ev is None else A.ev, noise=.03 if A.q != "final" else .04)
         print("ГОТОВО", A.var, v, "сцена", round(t1 - t), "рендер", round(time.time() - t1), "с", flush=True)

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 1426" width="1376" height="1426" font-family="Arial, 'DejaVu Sans', sans-serif">
 <rect width="1376" height="1426" fill="#fbfaf6"/>
-<text x="20" y="30" font-size="24" fill="#222" text-anchor="start" font-weight="700"  >Дом в Ашты — проверка генплана</text>
+<text x="20" y="30" font-size="24" fill="#222" text-anchor="start" font-weight="700"  >Проверка генплана</text>
 <text x="20" y="50" font-size="13" fill="#555" text-anchor="start" font-weight="400"  >Координаты и рельеф — из модели v2 (пол дома 24,40, терраса 24,23). Горизонтали через 1 м. Красные цифры — проблемы из таблицы docs/genplan.md.</text>
 <clipPath id="m"><rect x="20" y="64" width="756" height="1212"/></clipPath><g clip-path="url(#m)">
 <rect x="20" y="64" width="756" height="1212" fill="#f4f3e8"/>

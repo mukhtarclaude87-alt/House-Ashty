@@ -1,7 +1,7 @@
 """Сборка альбома: python3 tools/render/album.py → interiors/index.html"""
-import json, pathlib, shutil
+import json, pathlib
 root = pathlib.Path(__file__).resolve().parents[2]; d = root / "interiors"
-shutil.copy(root / "docs/genplan.svg", d / "genplan.svg")
+(d / "genplan.svg").write_text((root / "docs/genplan.svg").read_text(encoding="utf-8").replace("Дом в Ашты — проверка генплана", "Проверка генплана"), encoding="utf-8")
 order = {}; P = json.loads((d / "products.json").read_text(encoding="utf-8"))
 for p in P: order.setdefault(p["room"], len(order))
 P = [dict(v=p["variant"], r=p["room"], o=p["role"], n=p["name"], w=p["w"], d=p["d"], h=p["h"], c=p["price_rub"], u=p["url"]) for p in sorted(P, key=lambda p: order[p["room"]])]
