@@ -19,6 +19,21 @@
 
 Плюс пакет Architecture & Built Environment Academy (подключён в аккаунте Claude).
 
+## Генератор картинок
+
+1. **Кадры из модели** (без ключей и интернета):
+   ```bash
+   node tools/render-views.cjs --views house,road,stream,bath --seasons summer,winter --times 9:00,17:30
+   ```
+   Ракурсы: house, site, road, stream, bath, parking, bbq, top. Режимы `--mode`: facade, plan, layers, frame, eng.
+   Готовые кадры — в `renders/`.
+2. **Фотореализм** (Google Gemini, нужен ключ `GEMINI_API_KEY`): кадр из модели перерисовывается
+   в фото, геометрия сохраняется.
+   ```bash
+   node tools/photoreal.mjs renders/facade-house-summer-1130.png --variants 2
+   node tools/photoreal.mjs --text "интерьер кухни-гостиной: дуб, камин, окна на реку"
+   ```
+
 ## Сводка
 
 | Здание | Размер | Полезная площадь |
