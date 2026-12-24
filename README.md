@@ -8,9 +8,12 @@
   Режимы: фасад, планировка, план 2D, слои, каркас, инженерка; земляные работы; солнце, тени, времена года.
 - `model/dom-v-ashty.html` — исходная модель владельца, не меняем.
 - `docs/audit.md` — аудит: что исправлено и что решить владельцу; отчёты ролей — `docs/audit/`.
+- **`interiors/index.html` — дизайн-проект**: три варианта отделки и мебели, рендеры, чертежи, бюджет, список покупок.
+  Рядом `мебель.md` (подбор с ценами), `products.json`, `plans/` (SVG), `renders/`.
+- `docs/genplan.md` и `docs/genplan.svg` — проверка логики участка: подъезд, тропы, зоны, вода, предложения.
 - `schedule/stroika-vdvoem.md` — стройка вдвоём: этапы, сроки, веса, наём.
 
-Сборка v2: исходник + правки `tools/model_fixes.py` + графика `tools/visual-upgrade.js`.
+Сборка v2: исходник + правки `tools/model_fixes.py` + графика `tools/visual-upgrade.js` + машины `tools/cars-upgrade.js`.
 
 ```bash
 python3 tools/build-model.py && python3 tools/check-clearance.py
@@ -38,7 +41,16 @@ python3 tools/build-model.py && python3 tools/check-clearance.py
    ```
    Ракурсы: house, site, road, stream, bath, parking, bbq, top. Режимы `--mode`: facade, plan, layers, frame, eng.
    Готовые кадры — в `renders/`.
-2. **Фотореализм** (Google Gemini, нужен ключ `GEMINI_API_KEY`; ещё не проверен в работе): кадр из модели перерисовывается
+2. **Фотореализм без ключей** (Blender Cycles, трассировка света; геометрия дома — из модели v2):
+   ```bash
+   python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy
+   node tools/render/export-scene.cjs /tmp/scene
+   /tmp/bl/bin/python tools/render/interior.py --exp /tmp/scene --var A --views living,kitchen --q final --out interiors/renders
+   python3 tools/render/album.py
+   ```
+   Ещё есть `bath.py` (баня) и `exterior.py` (фасад, терраса, парковка). Варианты отделки — `variants.py`, мебель — `furniture.py`.
+   Кадр 1440×810 на 4 ядрах — несколько минут; черновик — `--q quick`.
+3. **Другой путь** (Google Gemini, нужен ключ `GEMINI_API_KEY`; ещё не проверен в работе): кадр из модели перерисовывается
    в фото, геометрия сохраняется.
    ```bash
    NODE_USE_ENV_PROXY=1 node tools/photoreal.mjs renders/facade-house-summer-1130.png --variants 2

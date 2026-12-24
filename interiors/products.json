@@ -1,0 +1,1759 @@
+[
+ {
+  "id": "kitchen-a",
+  "variant": [
+   "A"
+  ],
+  "room": "гостиная",
+  "role": "кухня",
+  "name": "Кухонный гарнитур Модена 260×217×60, белый / дуб светлый, ЛДСП",
+  "brand": "Стендмебель",
+  "w": 2.6,
+  "d": 0.6,
+  "h": 2.17,
+  "price_rub": 40350,
+  "price_date": "2026-12-24",
+  "url": "https://ivanovo.lemanapro.ru/product/kuhonnyy-garnitur-stendmebel-modenakg200-260bdk-260x217x60-sm-ldsp-cvet-dub-kofe-91608636/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Цена 40 350–45 210 ₽ в других городах, цвет «белый/дуб светлый»; в карточке по ссылке цена не показана, оттенок назван «дуб кофе» — сверить артикул. Нижние шкафы 81,6×47,8 см без столешницы, верхние 71,6×31,8. До 2,65 м — доборная планка 5 см. Мойка и техника отдельно."
+ },
+ {
+  "id": "kitchen-a-alt",
+  "variant": [
+   "A",
+   "B"
+  ],
+  "room": "гостиная",
+  "role": "кухня (дешевле)",
+  "name": "Кухонный гарнитур Монако 2,6 м, МДФ софт белый / графит",
+  "brand": "неизвестно",
+  "w": 2.6,
+  "d": null,
+  "h": null,
+  "price_rub": 21046,
+  "price_date": "2026-12-24",
+  "url": "https://www.ozon.ru/category/kuhonnyy-garnitur2600/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 21 046 ₽ (Ozon) … 33 729 ₽ (Маркет). Глубина и высота неизвестны."
+ },
+ {
+  "id": "kitchen-b",
+  "variant": [
+   "B"
+  ],
+  "room": "гостиная",
+  "role": "кухня",
+  "name": "Кухня Денвер Арника 260×217×60, графит, ЛДСП (арт. 92594413)",
+  "brand": "Sv-мебель (по серии «Денвер», сверить)",
+  "w": 2.6,
+  "d": 0.6,
+  "h": 2.17,
+  "price_rub": 26277,
+  "price_date": "2026-12-24",
+  "url": "https://perm.lemanapro.ru/catalogue/kuhonnye-garnitury/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 23 871–26 627 ₽ по городам, только онлайн-заказ. Входит ли столешница — неизвестно. Идея: столешница берёза 40 мм (см. worktop-b)."
+ },
+ {
+  "id": "worktop-b",
+  "variant": [
+   "B"
+  ],
+  "room": "гостиная",
+  "role": "столешница / щит",
+  "name": "Мебельный щит берёза 2000×600×40",
+  "brand": "Дом Дерева",
+  "w": 2.0,
+  "d": 0.6,
+  "h": 0.04,
+  "price_rub": 9960,
+  "price_date": "2026-12-24",
+  "url": "https://spb.lemanapro.ru/catalogue/mebelnye-shchity/40-mm/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. На кухню 2,65 м нужно 2 шт. Масло; у мойки — плитка или нержавейка, иначе почернеет."
+ },
+ {
+  "id": "kitchen-c",
+  "variant": [
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "кухня",
+  "name": "Кухня Хозяюшка 2,6 м, фисташка",
+  "brand": "Нонтон",
+  "w": 2.6,
+  "d": 0.6,
+  "h": 2.07,
+  "price_rub": 20160,
+  "price_date": "2026-12-24",
+  "url": "https://www.ozon.ru/product/kuhonnyy-garnitur-hozyayushka-2-6-m-mebel-dlya-doma-i-kuhni-fistashka-1139864698/question/231726767/",
+  "status": "unverified",
+  "diy": false,
+  "note": "20 160–27 753 ₽. Цвет «фисташка», не точный шалфей: просить живое фото. Нижние шкафы глубиной 42, выс. 83; столешница 26 мм — лучше сразу 38 мм; направляющие роликовые — заменить на шариковые."
+ },
+ {
+  "id": "fridge",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "холодильник",
+  "name": "ITR 4180 W, Total No Frost, белый, 298 л",
+  "brand": "Indesit",
+  "w": 0.6,
+  "d": 0.64,
+  "h": 1.85,
+  "price_rub": 33990,
+  "price_date": "2026-12-24",
+  "url": "https://www.citilink.ru/product/holodilnik-dvuhkamernyi-indesit-itr-4180-w-total-no-frost-belyi-1472659/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Совпадает с местом 0,60."
+ },
+ {
+  "id": "hob",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "варочная панель",
+  "name": "EH-C3T45R5, 3 конфорки, 45 см",
+  "brand": "DEXP",
+  "w": 0.45,
+  "d": null,
+  "h": null,
+  "price_rub": 8300,
+  "price_date": "2026-12-24",
+  "url": "https://www.dns-shop.ru/catalog/recipe/b45438550d2ad262/na-3-konforki/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел, цена старого снимка; похожие 45 см — до 17–20 тыс. ₽. Для семьи из 6 удобнее 60 см."
+ },
+ {
+  "id": "hood",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "вытяжка",
+  "name": "CH60B-SV наклонная, 400 м³/ч",
+  "brand": "DEXP",
+  "w": 0.595,
+  "d": null,
+  "h": null,
+  "price_rub": 5700,
+  "price_date": "2026-12-24",
+  "url": "https://www.dns-shop.ru/catalog/recipe/6410f133898eb21f/60-sm/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел; 3 100–5 700 ₽. Проект: 350–450 м³/ч, выброс через стену."
+ },
+ {
+  "id": "dishwasher",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "посудомойка 45 см",
+  "name": "DB43ED7BS1, 10 комплектов",
+  "brand": "Tuvio",
+  "w": 0.45,
+  "d": null,
+  "h": null,
+  "price_rub": 22348,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/catalog--posudomoechnye-mashiny-shirinoi-45-sm/54956/list?glfilter=4922807%3A45%7E45",
+  "status": "unverified",
+  "diy": false,
+  "note": "ВАЖНО: готовый набор 2,6 м занимает всю стену 2,65 — под машину надо заменить один нижний модуль. На зиму сливать воду."
+ },
+ {
+  "id": "table-a",
+  "variant": [
+   "A",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "обеденный стол",
+  "name": "Стол 1,80×0,95: рама 40×40×2 + щит сосна 28 мм",
+  "brand": "варим сами",
+  "w": 1.8,
+  "d": 0.95,
+  "h": 0.75,
+  "price_rub": 11000,
+  "price_date": "2026-12-24",
+  "url": "https://moscow.petrovich.ru/catalog/12106/",
+  "status": "unverified",
+  "diy": true,
+  "note": "ОЦЕНКА 9–13 тыс. ₽: труба 40×40×2 ≈10 м (≈230 ₽/м), 2 щита 2000×600×28 (1 879–3 949 ₽/шт.), масло, краска. A — масло под дуб, C — под орех."
+ },
+ {
+  "id": "table-b",
+  "variant": [
+   "B"
+  ],
+  "room": "гостиная",
+  "role": "обеденный стол",
+  "name": "Стол 1,80×0,95: рама 40×40×2 чёрная + щит берёза 40 мм",
+  "brand": "варим сами",
+  "w": 1.8,
+  "d": 0.95,
+  "h": 0.75,
+  "price_rub": 25000,
+  "price_date": "2026-12-24",
+  "url": "https://moscow.petrovich.ru/catalog/12106/",
+  "status": "unverified",
+  "diy": true,
+  "note": "ОЦЕНКА 23–27 тыс. ₽: труба ≈10 м, 2 щита берёзы 2000×600×40 по 9 960 ₽. С сосной — 9–13 тыс. ₽."
+ },
+ {
+  "id": "table-buy",
+  "variant": [
+   "A",
+   "B"
+  ],
+  "room": "гостиная",
+  "role": "обеденный стол (купить)",
+  "name": "Стол Мюнхен 180×90, ЛДСП дуб табачный крафт, чёрное подстолье",
+  "brand": "Millwood",
+  "w": 1.8,
+  "d": 0.9,
+  "h": null,
+  "price_rub": 29015,
+  "price_date": "2026-12-24",
+  "url": "https://www.ozon.ru/category/kuhonnyy-stol-v-stile-loft/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. На 5 см уже места в модели — подходит. Высота неизвестна."
+ },
+ {
+  "id": "table-buy-c",
+  "variant": [
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "обеденный стол (купить)",
+  "name": "Гранд-3, раздвижной 160–210×100, массив берёзы, орех",
+  "brand": "Экомебель",
+  "w": 1.6,
+  "d": 1.0,
+  "h": 0.75,
+  "price_rub": 63990,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/card/stol-obedennyy-razdvizhnoy-grand-3-orekh-massiv-dereva-100kh160-ekomebel/103118179541",
+  "status": "unverified",
+  "diy": false,
+  "note": "ОТКЛОНЕНИЕ: 1,60 сложен / 2,10 разложен, глубина +5 см. Дорого для «бюджетно»."
+ },
+ {
+  "id": "chair-a",
+  "variant": [
+   "A"
+  ],
+  "room": "гостиная",
+  "role": "стулья ×8",
+  "name": "Стул Ульф, массив берёзы, без покраски (комплект 4 шт.)",
+  "brand": "Ульф",
+  "w": 0.45,
+  "d": 0.41,
+  "h": 0.81,
+  "price_rub": 14650,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/stulya-iz-berezy",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Цена за 4 шт.; нужно 2 комплекта. Порядок Ш×Г сверить. Покрыть маслом вместе со столом."
+ },
+ {
+  "id": "chair-b",
+  "variant": [
+   "B"
+  ],
+  "room": "гостиная",
+  "role": "стулья ×6",
+  "name": "Стул Tolix, чёрный металл",
+  "brand": "без бренда",
+  "w": 0.45,
+  "d": 0.45,
+  "h": 0.85,
+  "price_rub": 2723,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/stulya-tolix",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 2 723–3 300 ₽/шт. Штабелируется ли — не подтверждено. Подушки: терракота, горчица."
+ },
+ {
+  "id": "stool-b",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "табуреты запасные ×2–4",
+  "name": "Табурет Фиеста, фанера + берёза, до 100 кг",
+  "brand": "Hoff",
+  "w": 0.34,
+  "d": 0.34,
+  "h": 0.451,
+  "price_rub": 949,
+  "price_date": "2026-12-24",
+  "url": "https://hoff.ru/catalog/taburety/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел."
+ },
+ {
+  "id": "chair-c",
+  "variant": [
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "стулья ×8",
+  "name": "Стул Ульф, массив берёзы, тёмно-коричневый",
+  "brand": "Ульф",
+  "w": 0.45,
+  "d": 0.41,
+  "h": 0.81,
+  "price_rub": 4172,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/stulya-iz-berezy",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Цена за 1 шт."
+ },
+ {
+  "id": "sofa-ac",
+  "variant": [
+   "A",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "диван",
+  "name": "Диван-кровать Аризона, еврокнижка, место 160×200",
+  "brand": "Hoff",
+  "w": 2.37,
+  "d": 1.03,
+  "h": 0.85,
+  "price_rub": 32999,
+  "price_date": "2026-12-24",
+  "url": "https://hoff.ru/catalog/gostinaya/divany/pryamye/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. A — бежевый, C — коричневый/кофейный. 32 999–34 999 ₽. Глубже модели (0,95) на 8 см: проход к спальням ≈0,95 м вместо 1,03. Ткань конкретной версии сверить: рогожка или велюр."
+ },
+ {
+  "id": "sofa-b",
+  "variant": [
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "диван (дешевле)",
+  "name": "Диван-кровать Порту, рогожка, еврокнижка, место 142×200",
+  "brand": "Hoff",
+  "w": 2.4,
+  "d": 1.02,
+  "h": 0.93,
+  "price_rub": 16999,
+  "price_date": "2026-12-24",
+  "url": "https://hoff.ru/catalog/gostinaya/divany/pryamye_tkanevye/divan_krovat_portu_id4453459/?articul=80327296",
+  "status": "unverified",
+  "diy": false,
+  "note": "Старая цена 23 999 ₽. Цвета: серый/чёрный, бежевый/коричневый. Место сна на 8 см уже желаемых 150. Глубже модели на 7 см."
+ },
+ {
+  "id": "coffee-diy",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "журнальный столик",
+  "name": "Столик 0,90×0,55: рама 20×20/40×20 + остаток щита",
+  "brand": "варим сами",
+  "w": 0.9,
+  "d": 0.55,
+  "h": 0.42,
+  "price_rub": 2500,
+  "price_date": "2026-12-24",
+  "url": "https://moscow.petrovich.ru/catalog/12106/",
+  "status": "unverified",
+  "diy": true,
+  "note": "ОЦЕНКА. Скруглить углы: дети."
+ },
+ {
+  "id": "coffee-buy",
+  "variant": [
+   "A",
+   "B"
+  ],
+  "room": "гостиная",
+  "role": "журнальный столик (купить)",
+  "name": "JS-004 Лофт, дуб крафт золотой/чёрный, ЛДСП",
+  "brand": "Интериория",
+  "w": 0.92,
+  "d": 0.5,
+  "h": 0.45,
+  "price_rub": 7234,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/zhurnalnyye-stoliki-v-stile-loft",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 5 901–7 234 ₽."
+ },
+ {
+  "id": "tv-stand",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "ТВ-тумба",
+  "name": "Тумба Марк 110, ЛДСП дуб крафт золотой/графит",
+  "brand": "неизвестно",
+  "w": 1.1,
+  "d": 0.36,
+  "h": 0.44,
+  "price_rub": 4900,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/tumby-pod-televizor-120sm",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел; порядок Г×В сверить. Простенок 1,20 м: тумбы 1,6 м НЕ влезут, перекроют дверь спальни. Телевизор 43″."
+ },
+ {
+  "id": "tv-stand-wall",
+  "variant": [
+   "A",
+   "B"
+  ],
+  "room": "гостиная",
+  "role": "ТВ-тумба подвесная",
+  "name": "РВК-1200",
+  "brand": "Столплит",
+  "w": 1.2,
+  "d": 0.35,
+  "h": 0.46,
+  "price_rub": 4400,
+  "price_date": "2026-12-24",
+  "url": "https://vlg.stolplit.ru/internet-magazin/katalog-mebeli/38-tv-tumby-dlya-gostinoj/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел; цена в выдаче нечёткая. Впритык к простенку 1,20 (наличники!). Нужна закладная в стене."
+ },
+ {
+  "id": "stove-main",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "печь-камин",
+  "name": "Бавария, 9 кВт, сталь + шамот, 107 кг",
+  "brand": "ЭкоКамин",
+  "w": 0.579,
+  "d": 0.476,
+  "h": 0.835,
+  "price_rub": 51992,
+  "price_date": "2026-12-24",
+  "url": "https://www.ecokamin.ru/catalog/pechi_kaminy/bavariya/5787/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Без скидки 64 990 ₽. Размеры из каталога EcoKamin 2025. Патрубок Ø150 — в модели Ø115. По выдаче инструкция «печи Экокамин»: до горючего не менее 800 мм от боков и 1300 мм от стекла; инструкция «Бавария» (Экостоф): 800 мм или негорючий экран. Подтвердить у завода письменно. 0,25 м до окна НЕ проходит."
+ },
+ {
+  "id": "stove-c",
+  "variant": [
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "печь-камин с плитой",
+  "name": "Бавария с плитой, 9(+4) кВт, 113,5 кг",
+  "brand": "ЭкоКамин",
+  "w": 0.585,
+  "d": 0.476,
+  "h": 0.86,
+  "price_rub": 70117,
+  "price_date": "2026-12-24",
+  "url": "https://www.ecokamin.ru/catalog/pechi_kaminy/bavariya/6020/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Без скидки 82 490 ₽. Можно греть чайник без света. Отступы — как у stove-main. Есть угловая изразцовая «Решётка», цена неизвестна."
+ },
+ {
+  "id": "stove-cheap",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "печь-камин (дешевле)",
+  "name": "Нева, 6 кВт, сталь, вес 90 кг",
+  "brand": "МЕТА",
+  "w": 0.64,
+  "d": 0.49,
+  "h": 0.87,
+  "price_rub": 25543,
+  "price_date": "2026-12-24",
+  "url": "https://ivanovo.lemanapro.ru/product/pech-kamin-neva-10052664/",
+  "status": "unverified",
+  "diy": false,
+  "note": "25 543–31 493 ₽ по городам. 6 кВт при потерях дома 6,2 кВт — без запаса. Отступ неизвестен."
+ },
+ {
+  "id": "stove-compact",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "печь-камин (чугун, компактная)",
+  "name": "Everest F7, 7 кВт, чугун",
+  "brand": "Everest",
+  "w": 0.436,
+  "d": 0.366,
+  "h": 0.8,
+  "price_rub": 82404,
+  "price_date": "2026-12-24",
+  "url": "https://tula.lemanapro.ru/product/pech-kamin-everest-f7-7kvt-140m-chernyy-91103600/",
+  "status": "unverified",
+  "diy": false,
+  "note": "74 700–118 400 ₽. Уже места в модели: даёт ещё 8–9 см с боков. Отступ по паспорту не найден."
+ },
+ {
+  "id": "rug-a",
+  "variant": [
+   "A"
+  ],
+  "room": "гостиная",
+  "role": "ковёр",
+  "name": "Циновка Дели 81402_50511, бежевая 160×230",
+  "brand": "Дели",
+  "w": 2.3,
+  "d": 1.6,
+  "h": null,
+  "price_rub": 3950,
+  "price_date": "2026-12-24",
+  "url": "https://tyumen.lemanapro.ru/catalogue/kovry/cinovka/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 3 133–4 070 ₽. Полипропилен: не ближе 1,3 м к топке. Под тёплый пол — сверить."
+ },
+ {
+  "id": "rug-b",
+  "variant": [
+   "B"
+  ],
+  "room": "гостиная",
+  "role": "ковёр",
+  "name": "Циновка Дели 84118_53211, серая 160×230",
+  "brand": "Дели",
+  "w": 2.3,
+  "d": 1.6,
+  "h": null,
+  "price_rub": 3800,
+  "price_date": "2026-12-24",
+  "url": "https://krasnodar.lemanapro.ru/catalogue/kovry/cinovka/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел."
+ },
+ {
+  "id": "rug-c",
+  "variant": [
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "ковёр дагестанский",
+  "name": "Дагестанский ковёр, шерсть, ворс 8 мм, 1,40×2,48",
+  "brand": "неизвестно",
+  "w": 2.48,
+  "d": 1.4,
+  "h": 0.008,
+  "price_rub": 9642,
+  "price_date": "2026-12-24",
+  "url": "https://hit-kovry.ru/katalog/kovry/dagestanskie",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел, там же 7 478–45 083 ₽. Ручная ли работа именно этого — не подтверждено. Шерсть тлеет хуже синтетики, но от топки держать те же отступы."
+ },
+ {
+  "id": "rug-c-hand",
+  "variant": [
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "ковёр ручной работы (ориентир)",
+  "name": "Табасаранский сумах 1,57×2,88, шерсть-шёлк",
+  "brand": "мастера Табасарана",
+  "w": 2.88,
+  "d": 1.57,
+  "h": null,
+  "price_rub": 406000,
+  "price_date": "2026-12-24",
+  "url": "https://xn--b1apmj9c.xn--p1ai/kovryruchnojraboty/tabasaranskijkoverruchnojrabotysumah157x288",
+  "status": "unverified",
+  "diy": false,
+  "note": "Московская розница ≈90 тыс. ₽/м². Это НЕ недорогой акцент. Искать старый семейный или небольшой у мастериц; местная цена неизвестна."
+ },
+ {
+  "id": "bed-a",
+  "variant": [
+   "A"
+  ],
+  "room": "спальня",
+  "role": "кровать 160×200",
+  "name": "Twills с подъёмным механизмом, дуб бардолино + белый",
+  "brand": "Askona",
+  "w": 1.688,
+  "d": 2.058,
+  "h": 0.908,
+  "price_rub": 26990,
+  "price_date": "2026-12-24",
+  "url": "https://spb.askona.ru/krovati/dvuspalnye/krovati-pm/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 24 999–26 997 ₽. Ящик под матрасом заменяет часть шкафа."
+ },
+ {
+  "id": "bed-b",
+  "variant": [
+   "B"
+  ],
+  "room": "спальня",
+  "role": "кровать 160×200",
+  "name": "Рама 60×30/40×40 + ламели + изголовье из фанеры",
+  "brand": "варим сами",
+  "w": 1.68,
+  "d": 2.08,
+  "h": 0.9,
+  "price_rub": 9000,
+  "price_date": "2026-12-24",
+  "url": "https://moscow.petrovich.ru/catalog/12106/",
+  "status": "unverified",
+  "diy": true,
+  "note": "ОЦЕНКА 7–10 тыс. ₽. Ещё проще: готовое основание Элимет 5 855 ₽ + своё изголовье."
+ },
+ {
+  "id": "bed-b-base",
+  "variant": [
+   "B"
+  ],
+  "room": "спальня",
+  "role": "основание кровати",
+  "name": "Основание с 5 опорами 160×200, сталь, чёрное",
+  "brand": "Элимет",
+  "w": 1.6,
+  "d": 2.0,
+  "h": null,
+  "price_rub": 5855,
+  "price_date": "2026-12-24",
+  "url": "https://lemanapro.ru/product/osnovanie-dlya-krovati-s-5-oporami-elimet-160x200-sm-stal-cvet-chernyy-90567133/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Дешевле, чем варить самим."
+ },
+ {
+  "id": "bed-b-buy",
+  "variant": [
+   "B"
+  ],
+  "room": "спальня",
+  "role": "кровать 160×200 (купить)",
+  "name": "Лофт Компакт, чёрная, ламели берёза",
+  "brand": "ДомаКлево",
+  "w": null,
+  "d": null,
+  "h": 0.725,
+  "price_rub": 13360,
+  "price_date": "2026-12-24",
+  "url": "https://chelyabinsk.lemanapro.ru/product/krovat-domaklevo-loft-kompakt-160x200-sm-cvet-chernyy-91019346/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Место 160×200, наружная ширина и длина неизвестны. До 120 кг на место."
+ },
+ {
+  "id": "bed-c",
+  "variant": [
+   "C"
+  ],
+  "room": "спальня",
+  "role": "кровать 160×200",
+  "name": "Точёная, массив сосны, классический орех",
+  "brand": "неизвестно",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 16032,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/krovati-iz-massiva-sosny",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 15 580–16 032 ₽. Наружные размеры неизвестны, для 3D принять 1,70×2,10."
+ },
+ {
+  "id": "mattress-160",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "спальня",
+  "role": "матрас 160×200",
+  "name": "Comfort Plus, независимые пружины, средний",
+  "brand": "Askona",
+  "w": 1.6,
+  "d": 2.0,
+  "h": null,
+  "price_rub": 12599,
+  "price_date": "2026-12-24",
+  "url": "https://www.askona.ru/matrasy/nezavisimyi-blok/160x200/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Москва 12 599, Барнаул 23 899 ₽. Высота неизвестна. Здесь не экономить."
+ },
+ {
+  "id": "nightstand-a",
+  "variant": [
+   "A"
+  ],
+  "room": "спальня",
+  "role": "тумбы ×2",
+  "name": "ФТ-40, дуб сонома, 2 ящика",
+  "brand": "Столплит",
+  "w": 0.4,
+  "d": 0.42,
+  "h": 0.45,
+  "price_rub": 5490,
+  "price_date": "2026-12-24",
+  "url": "https://www.stolplit.ru/internet-magazin/kupit/21192790-tumba-prikrovatnaya-ft-40/dub-sonoma/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Цена за 1 шт."
+ },
+ {
+  "id": "nightstand-b",
+  "variant": [
+   "B"
+  ],
+  "room": "спальня",
+  "role": "тумбы ×2",
+  "name": "Хортен, графит / дуб светлый",
+  "brand": "SCANDICA (Hoff)",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 4599,
+  "price_date": "2026-12-24",
+  "url": "https://hoff.ru/catalog/b2bsets/mebel_dlya_kvartiry_pod_sdachu/tumby/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Размер неизвестен."
+ },
+ {
+  "id": "nightstand-c",
+  "variant": [
+   "C"
+  ],
+  "room": "спальня",
+  "role": "тумбы ×2",
+  "name": "Leolana, дуб вотан, 2 ящика",
+  "brand": "Leolana",
+  "w": 0.45,
+  "d": 0.38,
+  "h": 0.436,
+  "price_rub": 2540,
+  "price_date": "2026-12-24",
+  "url": "https://volgograd.lemanapro.ru/catalogue/tumby-prikrovatnye/dub/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. ФТ-40 «орех» — 4 590 ₽, закончилась."
+ },
+ {
+  "id": "wardrobe-160",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "спальня",
+  "role": "шкаф 1,5 м",
+  "name": "ШК-5/5, МДФ",
+  "brand": "Столплит",
+  "w": 1.5,
+  "d": 0.52,
+  "h": 2.1,
+  "price_rub": 28620,
+  "price_date": "2026-12-24",
+  "url": "https://vladimir.stolplit.ru/internet-magazin/katalog-mebeli/2721-shkafy-raspashnye/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. На 5 см уже и на 8 см мельче места 1,55×0,60. Плечики 52 см — впритык. Цвет сверить."
+ },
+ {
+  "id": "wardrobe-160-alt",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "спальня",
+  "role": "шкаф 1,5 м (глубже)",
+  "name": "Толедо ТШ-23, трёхстворчатый",
+  "brand": "Столплит",
+  "w": 1.5,
+  "d": 0.547,
+  "h": 2.22,
+  "price_rub": 33400,
+  "price_date": "2026-12-24",
+  "url": "https://tula.stolplit.ru/internet-magazin/katalog-mebeli/trekhstvorchatye-shkafy/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Цвет сверить."
+ },
+ {
+  "id": "desk-a",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "спальня",
+  "role": "рабочий стол",
+  "name": "СП-6, ЛДСП белый / дуб сонома",
+  "brand": "Атмосфера",
+  "w": 1.0,
+  "d": 0.6,
+  "h": 0.75,
+  "price_rub": 4225,
+  "price_date": "2026-12-24",
+  "url": "https://voronezh.lemanapro.ru/catalogue/stoly/pismennye-120x60-sm/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Вариант СП-06 «дуб крафт золотой» 5 290 ₽ (B, C). Стол 1,2 м не влезет: между шкафом и стеной ≈1,15 м."
+ },
+ {
+  "id": "bunk-diy",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "детская",
+  "role": "двухъярусная кровать ×2",
+  "name": "Разборная рама на болтах: 40×40×2, 60×30×2, 40×20×2, ламели сосна",
+  "brand": "варим сами",
+  "w": 2.08,
+  "d": 0.98,
+  "h": 1.75,
+  "price_rub": 12000,
+  "price_date": "2026-12-24",
+  "url": "https://moscow.petrovich.ru/catalog/12106/",
+  "status": "unverified",
+  "diy": true,
+  "note": "ОЦЕНКА 11–14 тыс. ₽ за одну, место 90×200. Металл ≈75 кг — делить на секции до 25 кг. Верх матраса ≈1,45 м, борт выше матраса на 25–30 см. Крепить к каркасу стены. A — белая, B — чёрная, C — тёмно-коричневая."
+ },
+ {
+  "id": "bunk-buy-ac",
+  "variant": [
+   "A",
+   "C"
+  ],
+  "room": "детская",
+  "role": "двухъярусная кровать (купить)",
+  "name": "Антошка 90×200, массив сосны",
+  "brand": "Столплит",
+  "w": 2.08,
+  "d": 0.97,
+  "h": 1.75,
+  "price_rub": 34490,
+  "price_date": "2026-12-24",
+  "url": "https://www.stolplit.ru/internet-magazin/kupit/105367753-krovat-dvukhyarusnaya-antoshka-90-200-massiv-sosny/",
+  "status": "unverified",
+  "diy": false,
+  "note": "34 490–37 490 ₽ за 1 шт.; в карточке — «закончился». Высоту борта уточнить."
+ },
+ {
+  "id": "bunk-buy-b",
+  "variant": [
+   "B"
+  ],
+  "room": "детская",
+  "role": "двухъярусная кровать (купить)",
+  "name": "Венеция, металл, чёрная, до 200 кг",
+  "brand": "мебель-друг",
+  "w": 2.08,
+  "d": 0.95,
+  "h": 1.71,
+  "price_rub": 15198,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/dvukhyarusnyye-krovati-dlya-vzroslykh",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел; 15 198–18 150 ₽. НЕ брать «Венеция 1» высотой 2,40 м: потолок 2,60."
+ },
+ {
+  "id": "mattress-kids",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "детская",
+  "role": "матрас ×4",
+  "name": "Юниор кокос 90×200×12, независимые пружины",
+  "brand": "неизвестно",
+  "w": 0.9,
+  "d": 2.0,
+  "h": 0.12,
+  "price_rub": 7747,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/detskiye-matrasy-90kh200-sm",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 80×190×12 — 12 276 ₽. На верхний ярус не толще 12–14 см."
+ },
+ {
+  "id": "kids-desk-diy",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "детская",
+  "role": "стол на двоих",
+  "name": "Стол 1,90×0,55: рама 40×20×2 + щит сосна 28 мм",
+  "brand": "варим сами",
+  "w": 1.9,
+  "d": 0.55,
+  "h": 0.75,
+  "price_rub": 5500,
+  "price_date": "2026-12-24",
+  "url": "https://moscow.petrovich.ru/catalog/12106/",
+  "status": "unverified",
+  "diy": true,
+  "note": "ОЦЕНКА 4,5–6,5 тыс. ₽: труба ≈9 м, 1 щит 2000×600×28."
+ },
+ {
+  "id": "kids-desk-buy",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "детская",
+  "role": "стол на двоих (купить)",
+  "name": "Detroit 180, дуб/чёрный, ЛДСП + металл",
+  "brand": "Ridberg",
+  "w": 1.8,
+  "d": 0.54,
+  "h": null,
+  "price_rub": 7787,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/stoly-loft-180-sm",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. На 10 см короче места (отмечаю отклонение) — не мешает."
+ },
+ {
+  "id": "wardrobe-105",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "детская",
+  "role": "шкаф 1,0 м (детская и тамбур, ×2)",
+  "name": "Локер 2-дверный",
+  "brand": "Столплит",
+  "w": 1.01,
+  "d": 0.525,
+  "h": 2.201,
+  "price_rub": 13860,
+  "price_date": "2026-12-24",
+  "url": "https://vlg.stolplit.ru/internet-magazin/kupit/102087799-shkaf-raspashnoy-loker-2-kh-dvernyy/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Белый снег, дуб сонома, бетон. С полками 16 570 ₽. Глубина на 7 см меньше места. В тамбуре — на ножках и подальше от воды: ЛДСП не любит сырость."
+ },
+ {
+  "id": "bench-diy",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "тамбур",
+  "role": "скамья + крючки",
+  "name": "Скамья 0,90×0,35 с полкой под обувь, доска с крючками в 2 ряда (1,10 и 1,65 м)",
+  "brand": "варим сами",
+  "w": 0.9,
+  "d": 0.35,
+  "h": 0.45,
+  "price_rub": 3500,
+  "price_date": "2026-12-24",
+  "url": "https://moscow.petrovich.ru/catalog/12106/",
+  "status": "unverified",
+  "diy": true,
+  "note": "ОЦЕНКА. Труба 25×25/40×20, доска сосна или лиственница."
+ },
+ {
+  "id": "drying",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "тамбур",
+  "role": "сушильный шкаф",
+  "name": "ШСО-22М-600",
+  "brand": "ШСО",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 38725,
+  "price_date": "2026-12-24",
+  "url": "https://www.vseinstrumenti.ru/brand/shso-2086206/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на бренд. Размеры НЕИЗВЕСТНЫ (место 0,60×0,55): уточнить до заказа. Нужны розетка с УЗО и вытяжка."
+ },
+ {
+  "id": "wc-set-ac",
+  "variant": [
+   "A",
+   "C"
+  ],
+  "room": "туалет",
+  "role": "инсталляция + унитаз",
+  "name": "City 68142, безободковый, клавиша Twins",
+  "brand": "Cersanit",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 20200,
+  "price_date": "2026-12-24",
+  "url": "https://ekaterinburg.lemanapro.ru/catalogue/installyacii-dlya-unitazov/cersanit/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Габариты унитаза неизвестны, место 0,38×0,68."
+ },
+ {
+  "id": "wc-set-b",
+  "variant": [
+   "B"
+  ],
+  "room": "туалет",
+  "role": "инсталляция + унитаз",
+  "name": "Carina 68173, безободковый, микролифт, чёрная матовая клавиша XL",
+  "brand": "Cersanit",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 21784,
+  "price_date": "2026-12-24",
+  "url": "https://kirov.lemanapro.ru/product/komplekt-installyaciya-s-unitazom-cersanit-carina-68173-89375476/",
+  "status": "unverified",
+  "diy": false,
+  "note": ""
+ },
+ {
+  "id": "mini-sink",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "туалет",
+  "role": "раковина с тумбой 40",
+  "name": "Архангельск 40, подвесная",
+  "brand": "DIWO",
+  "w": 0.41,
+  "d": 0.22,
+  "h": 0.605,
+  "price_rub": 6223,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/tumby-s-rakovinoy-40-sm",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Глубина 22 см — дверь не заденет."
+ },
+ {
+  "id": "shower-corner",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "душевая",
+  "role": "душевой уголок 90×90",
+  "name": "Универсал KKS_015799, чёрный профиль, стекло 6 мм",
+  "brand": "Метакам",
+  "w": 0.9,
+  "d": 0.9,
+  "h": 1.85,
+  "price_rub": 15900,
+  "price_date": "2026-12-24",
+  "url": "https://moscow.petrovich.ru/product/1220965/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Без поддона. Тип двери не указан; раздвижной Метакам — 16 394 ₽."
+ },
+ {
+  "id": "shower-set",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "душевая",
+  "role": "душевая стойка с термостатом",
+  "name": "Ideal Spa ILSSBTHM06, хром",
+  "brand": "Milardo",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 20990,
+  "price_date": "2026-12-24",
+  "url": "https://www.vseinstrumenti.ru/tag-page/tropicheskij-dush-160291/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 19 950–23 590 ₽; чёрная ILSBLTHM06 — 23 590 ₽ (B). Термостат нужен: четверо детей. Проверить, что в комплекте для душа, а не для ванны."
+ },
+ {
+  "id": "vanity-a",
+  "variant": [
+   "A"
+  ],
+  "room": "душевая",
+  "role": "тумба с раковиной 60",
+  "name": "Netta 60, дуб, белый фасад",
+  "brand": "Teymi",
+  "w": 0.6,
+  "d": null,
+  "h": null,
+  "price_rub": 12910,
+  "price_date": "2026-12-24",
+  "url": "https://lemanapro.ru/catalogue/rakoviny-dlya-vannoy/60-sm/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Аудит советует 0,50 м, чтобы расширить проход."
+ },
+ {
+  "id": "vanity-b",
+  "variant": [
+   "B"
+  ],
+  "room": "душевая",
+  "role": "тумба с раковиной 60",
+  "name": "Nura 60, дуб эврика / графит матовый",
+  "brand": "Teymi",
+  "w": 0.6,
+  "d": null,
+  "h": null,
+  "price_rub": 10340,
+  "price_date": "2026-12-24",
+  "url": "https://www.vseinstrumenti.ru/tag-page/tumby-pod-rakovinu-grafit-53188/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Есть ли раковина в цене — уточнить."
+ },
+ {
+  "id": "vanity-c",
+  "variant": [
+   "C"
+  ],
+  "room": "душевая",
+  "role": "тумба с раковиной 60",
+  "name": "Бостон 60, дуб вотан / белый",
+  "brand": "VIANT",
+  "w": 0.6,
+  "d": 0.45,
+  "h": 0.66,
+  "price_rub": 16200,
+  "price_date": "2026-12-24",
+  "url": "https://santehnika-online.ru/mebel_dlja_vannoj_komnaty/tumby_s_rakovinoi/brand-viant/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел."
+ },
+ {
+  "id": "washer",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "душевая",
+  "role": "стиральная машина 6 кг",
+  "name": "ILS3 61291, инвертор, пар",
+  "brand": "Indesit",
+  "w": null,
+  "d": 0.443,
+  "h": null,
+  "price_rub": 21144,
+  "price_date": "2026-12-24",
+  "url": "https://www.mvideo.ru/tags/stiralnye-mashiny-glubinoi-45-sm",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Узкая: против 0,60 в модели освобождает ≈15 см прохода."
+ },
+ {
+  "id": "tap-kitchen",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "гостиная",
+  "role": "смеситель кухня",
+  "name": "S35-26, гибкий излив, латунь",
+  "brand": "Rossinka",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 2867,
+  "price_date": "2026-12-24",
+  "url": "https://www.vseinstrumenti.ru/santehnika/aksessuary-dlya-vannoj-komnaty/smesiteli/rossinka/s35-26-dlya-kuhni-s-gibkim-izlivom/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Гарантия 7 лет на корпус."
+ },
+ {
+  "id": "tap-basin",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "душевая",
+  "role": "смеситель раковины ×2",
+  "name": "RS27-11, хром, латунь",
+  "brand": "Rossinka",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 3843,
+  "price_date": "2026-12-24",
+  "url": "https://www.vseinstrumenti.ru/santehnika/aksessuary-dlya-vannoj-komnaty/smesiteli/rossinka/rs27-11-dlya-rakoviny/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Цена за 1 шт. На раковину 40 см проверить вынос излива."
+ },
+ {
+  "id": "floor-a",
+  "variant": [
+   "A"
+  ],
+  "room": "отделка",
+  "role": "пол SPC, м²",
+  "name": "Alta Step Nativo «Дуб Снежный», 34 кл., 4 мм, уп. 3,069 м²",
+  "brand": "Alta Step",
+  "w": null,
+  "d": null,
+  "h": 0.004,
+  "price_rub": 1600,
+  "price_date": "2026-12-24",
+  "url": "https://cherepovets.lemanapro.ru/product/spc-plitka-alta-step-nativo-dub-snezhnyy-34-klass-tolshchina-4-mm-3069-m-91471351/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Цена за м² (4 910 ₽/уп.). Рабочая температура +5…+35 °C — лучший найденный запас для дома, который стоит холодным."
+ },
+ {
+  "id": "floor-b",
+  "variant": [
+   "B"
+  ],
+  "room": "отделка",
+  "role": "пол SPC, м²",
+  "name": "Alta Step Perfecto, серый дуб, 34 кл., 5 мм, уп. 2,63 м²",
+  "brand": "Alta Step",
+  "w": null,
+  "d": null,
+  "h": 0.005,
+  "price_rub": 1748,
+  "price_date": "2026-12-24",
+  "url": "https://klin.lemanapro.ru/catalogue/pvh-plitka/spc-laminat/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Цена за м², ссылка на раздел. Нижнюю температуру сверить."
+ },
+ {
+  "id": "floor-c",
+  "variant": [
+   "C"
+  ],
+  "room": "отделка",
+  "role": "пол SPC, м²",
+  "name": "Alta Step Mirada «Дуб Австрийский», 34 кл., 4 мм",
+  "brand": "Alta Step",
+  "w": null,
+  "d": null,
+  "h": 0.004,
+  "price_rub": null,
+  "price_date": null,
+  "url": "https://habarovsk.lemanapro.ru/product/spc-plitka-alta-step-mirada-dub-avstriyskiy-34-klass-tolshchina-4-mm-131-m-91471337/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Цена неизвестна (в карточке 0 ₽), оттенок сверить. +5…+35 °C. Дешевле: Natisston «Дуб Бруно», тёплый коричневый, 2 946 ₽ за 2,232 м² (1 320 ₽/м²), но +18…+28 °C."
+ },
+ {
+  "id": "floor-c-alt",
+  "variant": [
+   "C"
+  ],
+  "room": "отделка",
+  "role": "пол SPC, м² (дешевле)",
+  "name": "Natisston «Дуб Бруно», 34 кл., 4 мм, уп. 2,232 м²",
+  "brand": "Natisston",
+  "w": null,
+  "d": null,
+  "h": 0.004,
+  "price_rub": 1320,
+  "price_date": "2026-12-24",
+  "url": "https://spb.lemanapro.ru/product/spc-plitka-natisston-dub-bruno-klass-34-tolshchina-4-mm-2232-89453154/",
+  "status": "unverified",
+  "diy": false,
+  "note": "По карточке +18…+28 °C: для дома без дежурного тепла зимой НЕ подходит."
+ },
+ {
+  "id": "tile-ab",
+  "variant": [
+   "A",
+   "B"
+  ],
+  "room": "отделка",
+  "role": "керамогранит 60×60, м²",
+  "name": "Loft G-1206, матовый серый",
+  "brand": "Grasaro",
+  "w": 0.6,
+  "d": 0.6,
+  "h": null,
+  "price_rub": 1722,
+  "price_date": "2026-12-24",
+  "url": "https://lemanapro.ru/catalogue/keramogranit/r10/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел R10. Дешевле: Шахтинская плитка Техногрес светло-серая 1 046 ₽/м². Класс R10 сверить по паспорту."
+ },
+ {
+  "id": "tile-c",
+  "variant": [
+   "C"
+  ],
+  "room": "отделка",
+  "role": "керамогранит 30×60, м²",
+  "name": "Софт Вуд, матовый бежевый",
+  "brand": "LB Ceramics",
+  "w": 0.6,
+  "d": 0.3,
+  "h": null,
+  "price_rub": 1028,
+  "price_date": "2026-12-24",
+  "url": "https://cherepovets.lemanapro.ru/catalogue/keramogranit/30x60/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 1 021–1 369 ₽. R10 не подтверждён — для душа обязательно проверить."
+ },
+ {
+  "id": "tile-splash-c",
+  "variant": [
+   "C"
+  ],
+  "room": "отделка",
+  "role": "фартук 20×20",
+  "name": "Чементо зелёный матовый, арт. 5300",
+  "brand": "Kerama Marazzi",
+  "w": 0.2,
+  "d": 0.2,
+  "h": 0.0069,
+  "price_rub": null,
+  "price_date": null,
+  "url": "https://kerama-marazzi.com/catalog/ceramic_tile/5300/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Цена неизвестна. Нужно ≈2 м²."
+ },
+ {
+  "id": "paint",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "отделка",
+  "role": "краска стен, 9 л",
+  "name": "Diamond Matt, моющаяся матовая, база A",
+  "brand": "Dulux Professional",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 13490,
+  "price_date": "2026-12-24",
+  "url": "https://lemanapro.ru/product/kraska-dlya-sten-i-potolkov-dulux-professional-diamond-matt-moyushchayasya-matovaya-cvet-belyy-baza-a-9-l-84734449/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Дешевле: Parade Sonata Deep Matt 9 л — 9 345 ₽. На потолки — Parade W4 9 л, 5 091 ₽ (3 класс истирания). Всего ≈5 вёдер — оценка."
+ },
+ {
+  "id": "slat-a",
+  "variant": [
+   "A"
+  ],
+  "room": "отделка",
+  "role": "рейка за диваном/ТВ",
+  "name": "Рейка МДФ 2700×16×40, дуб",
+  "brand": "Portika",
+  "w": 0.04,
+  "d": 0.016,
+  "h": 2.7,
+  "price_rub": 358,
+  "price_date": "2026-12-24",
+  "url": "https://lemanapro.ru/catalogue/paneli-mdf/reyki-mdf/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. ≈25 шт. на стену 2 м. Не у печи."
+ },
+ {
+  "id": "ply-b",
+  "variant": [
+   "B"
+  ],
+  "room": "отделка",
+  "role": "стеновые панели",
+  "name": "Фанера ФК 12 мм 1525×1525, сорт 2/4, шлифованная",
+  "brand": "ФК берёза",
+  "w": 1.525,
+  "d": 0.012,
+  "h": 1.525,
+  "price_rub": 1978,
+  "price_date": "2026-12-24",
+  "url": "https://moscow.petrovich.ru/product/109068/",
+  "status": "unverified",
+  "diy": false,
+  "note": "963 ₽ (Челябинск) … 1 978 ₽ (Москва). ≈10 листов. Матовый лак на воде. Не ближе паспортного отступа к печи."
+ },
+ {
+  "id": "plaster-c",
+  "variant": [
+   "C"
+  ],
+  "room": "отделка",
+  "role": "декоративная штукатурка",
+  "name": "Le Beton, 9 кг (колеровать в песочный)",
+  "brand": "Maitre Deco",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 9112,
+  "price_date": "2026-12-24",
+  "url": "https://lemanapro.ru/catalogue/dekorativnye-shtukaturki/s-effektom-peska/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Расход неизвестен. На одну акцентную стену, остальное — краска песочного цвета."
+ },
+ {
+  "id": "blinds",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "отделка",
+  "role": "рулонные шторы ×8",
+  "name": "Блэкаут 160×175, бежевый / серый",
+  "brand": "разные",
+  "w": 1.6,
+  "d": null,
+  "h": 1.75,
+  "price_rub": 1300,
+  "price_date": "2026-12-24",
+  "url": "https://voronezh.lemanapro.ru/catalogue/rulonnye-shtory-blekaut/bezhevye-rulonnye-shtory-blekaut/?page=23",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел; 1 300–2 935 ₽/шт. Количество 8 — оценка; ширину мерить по створкам. Шнур убрать от детей."
+ },
+ {
+  "id": "door-a",
+  "variant": [
+   "A"
+  ],
+  "room": "отделка",
+  "role": "двери ×5, комплект",
+  "name": "Модерн 10005, дуб европейский, короб + наличники",
+  "brand": "Uberture",
+  "w": 0.8,
+  "d": null,
+  "h": 2.0,
+  "price_rub": 7100,
+  "price_date": "2026-12-24",
+  "url": "https://orenburg.lemanapro.ru/catalogue/dveri/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 7 100–9 500 ₽. Замок и петли уточнить."
+ },
+ {
+  "id": "door-b",
+  "variant": [
+   "B"
+  ],
+  "room": "отделка",
+  "role": "двери ×5, комплект",
+  "name": "Деканто 1, серый, короб + наличники",
+  "brand": "Uberture",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 6293,
+  "price_date": "2026-12-24",
+  "url": "https://spb.lemanapro.ru/catalogue/mezhkomnatnye-dveri-ekoshpon/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел."
+ },
+ {
+  "id": "door-c",
+  "variant": [
+   "C"
+  ],
+  "room": "отделка",
+  "role": "двери ×5, комплект",
+  "name": "Дио-01 глухая, орех тёмный, короб + наличники",
+  "brand": "неизвестно",
+  "w": 0.8,
+  "d": null,
+  "h": 2.0,
+  "price_rub": 13000,
+  "price_date": "2026-12-24",
+  "url": "https://voronezh.lemanapro.ru/catalogue/mezhkomnatnye-dveri-po-cvetam/temnye/?page=66",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел."
+ },
+ {
+  "id": "pendant-ab",
+  "variant": [
+   "A",
+   "B"
+  ],
+  "room": "свет",
+  "role": "подвес над столом ×2",
+  "name": "PL7 BK, металл, чёрный, E27",
+  "brand": "ЭРА",
+  "w": 0.28,
+  "d": 0.28,
+  "h": null,
+  "price_rub": 3026,
+  "price_date": "2026-12-24",
+  "url": "https://www.vseinstrumenti.ru/tag-page/podvesnye-svetilniki-podvesy-pitanie-ot-220v-1589887/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Ø28 см, высота неизвестна. Подвес короткий или жёсткий: сейсмика. Лампа 2700 К, Ra≥90 отдельно."
+ },
+ {
+  "id": "pendant-c",
+  "variant": [
+   "C"
+  ],
+  "room": "свет",
+  "role": "подвес над столом ×1–2",
+  "name": "Плетёный абажур ротанг/бамбук, Ø40, E27",
+  "brand": "без бренда",
+  "w": 0.4,
+  "d": 0.4,
+  "h": null,
+  "price_rub": 2566,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/lyustry-iz-rotanga",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 1 213–4 614 ₽."
+ },
+ {
+  "id": "spot",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "свет",
+  "role": "накладной светильник ×8",
+  "name": "Block 10 Вт, 3000 К, чёрный / белый",
+  "brand": "Elektrostandard",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 2040,
+  "price_date": "2026-12-24",
+  "url": "https://elektrostandard.ru/catalog/interior/spotlights/nakladnyye-tochechnyye-svetilniki",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Ra не указан — сверить."
+ },
+ {
+  "id": "track",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "свет",
+  "role": "трек 48 В, светильник",
+  "name": "Slim Magnetic L01 85000/01, 10 Вт, 3000 К, Ra>90",
+  "brand": "Elektrostandard",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 3190,
+  "price_date": "2026-12-24",
+  "url": "https://elektrostandard.ru/catalog/interior/slim-magnetic-l01-trekovyy-svetilnik-10w-3000k-chernyy-85000-01-85000-01-a067372",
+  "status": "unverified",
+  "diy": false,
+  "note": "Нужны шинопровод и блок 48 В (цена неизвестна). Дешевле: Megalight STICK 10 Вт, CRI 90, 48 В — 2 255 ₽."
+ },
+ {
+  "id": "led-strip",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "свет",
+  "role": "LED-лента 24 В",
+  "name": "UL-A120-8mm 24V Warm3000, 9,6 Вт/м, CRI>90",
+  "brand": "Arlight",
+  "w": null,
+  "d": 0.008,
+  "h": null,
+  "price_rub": 729,
+  "price_date": "2026-12-24",
+  "url": "https://arlight.ru/catalog/product/042297/",
+  "status": "unverified",
+  "diy": false,
+  "note": "За метр или за 5 м — в выдаче неясно; считал за метр. Под полки и верхний ярус, ставить в алюминиевый профиль."
+ },
+ {
+  "id": "sconce-bed",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "свет",
+  "role": "бра спальня ×2",
+  "name": "6328, гибкая ножка, 3000 К, выключатель",
+  "brand": "Elvan",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 2143,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/bra-na-gibkoy-nozhke",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Напряжение не указано, скорее 220 В."
+ },
+ {
+  "id": "sconce-kids",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "свет",
+  "role": "свет у коек ×4",
+  "name": "USB-светильник 5 В на гибкой ножке",
+  "brand": "без бренда",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 922,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/nastennyye-gibkiye-svetilniki",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. 197–922 ₽. Готовых бра 12/24 В не нашёл; 5 В USB так же безопасен. Блок — вне койки."
+ },
+ {
+  "id": "bath-bench",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "баня",
+  "role": "полок и лавки",
+  "name": "Доска полка термолипа 28×90×1000, комплект 5 шт.",
+  "brand": "неизвестно",
+  "w": 1.0,
+  "d": 0.09,
+  "h": 0.028,
+  "price_rub": 4756,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/search?text=%D0%9F%D0%BE%D0%BB%D0%BE%D0%BA+%D1%82%D0%B5%D1%80%D0%BC%D0%BE%D0%BB%D0%B8%D0%BF%D0%B0",
+  "status": "unverified",
+  "diy": false,
+  "note": "Цена за 5 шт. Дешевле термолипа 26×90×1000 — 704 ₽/шт. На 2 яруса ≈28 м (оценка). Абаш ≈2 268 ₽/м — втрое дороже, не нужен."
+ },
+ {
+  "id": "bath-lining",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "баня",
+  "role": "обшивка парной, м²",
+  "name": "Вагонка липа Экстра 15×96×2200",
+  "brand": "неизвестно",
+  "w": null,
+  "d": 0.015,
+  "h": 2.2,
+  "price_rub": 3360,
+  "price_date": "2026-12-24",
+  "url": "https://lemanapro.ru/catalogue/vagonka/lipa/",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Цена за м²; 2 170 ₽/м² за длину 1,4 м. Площадь ≈25 м² — оценка."
+ },
+ {
+  "id": "bath-lamp",
+  "variant": [
+   "A",
+   "B",
+   "C"
+  ],
+  "room": "баня",
+  "role": "светильник парной ×2",
+  "name": "НБП 03-60-002 Акватермо, IP65, E27",
+  "brand": "ЭРА",
+  "w": null,
+  "d": null,
+  "h": null,
+  "price_rub": 501,
+  "price_date": "2026-12-24",
+  "url": "https://market.yandex.ru/category/termostoykiye-svetilniki-dlya-bani-i-sauny",
+  "status": "unverified",
+  "diy": false,
+  "note": "Ссылка на раздел. Допустимую температуру (нужно ≥125 °C) сверить; ставить внизу под полком или в углу на 1/2 высоты, не под потолком. Питание 12 В через трансформатор снаружи."
+ }
+]
