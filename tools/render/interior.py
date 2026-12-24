@@ -229,7 +229,7 @@ def scene(exp, key, view):
             z = min((o.matrix_world @ v.co).z for v in o.data.vertices)
             if abs(z - 2.07) < .006: o.matrix_world = Matrix.Translation((0, 0, -.004)) @ o.matrix_world
     finishes(P); ROOM[view](P); shut = dict(kids=3, shower=2, wc=1).get(view)   # камера стоит в проёме: полотно закрыло бы кадр
-    for i, d in enumerate(DOORS): door(P, *d, P["table_top"], i != shut, 14 if i == 4 and view in ("stove", "living") else 83)
+    for i, d in enumerate(DOORS): door(P, *d, P["table_top"], i != shut, 14 if i == 4 and view in ("stove", "living", "dining") else 83)
     if view in ("hall",): pass
     return P
 

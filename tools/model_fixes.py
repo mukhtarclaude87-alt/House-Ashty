@@ -25,6 +25,10 @@ FIXES = [
     ("0", "{rise:k.rise||.155})", "{rise:k.rise||.155,top:k.top})"),
     ("0", "pA.push([J,V.length-1,oA]);for(let[_,iA,MA]of pA)",
           "{let nx=tz?Math.max(0,Math.round((tz-oA)/b)-1):0,E=V.length-1,G=Math.min(10,Math.floor((E-J)/(nx+1)));for(let x=nx;x>0;x--)pA.push([J,E-G*x,oA]),J=E-G*x,oA+=b,q++;pA.push([J,E,oA])}for(let[_,iA,MA]of pA)"),
+    # фронтон террасы протыкал кровлю на 3–5 см: опущен под лист, углы — по скату
+    ("0", "yA=vA=>k(Math.abs(vA))-.02", "yA=vA=>k(Math.abs(vA))-.07"),
+    ("0", "yA(M)", "yA(M+EA*.2)", 2),
+    ("0", "CA.lineTo(0,L-.02)", "CA.lineTo(0,L-.07)"),
     # ── 1. Один ноль: чистый пол 24,40 ─────────────────────────────────────────
     ("1", "hub:[115.07,77.73,24.54]", "hub:[115.07,77.73,24.23]"),
     ("1", "terracePy:[112.94,81.03,24.54]", "terracePy:[112.94,81.03,24.23]"),
