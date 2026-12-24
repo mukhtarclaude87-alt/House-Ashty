@@ -6,7 +6,8 @@
 //   node tools/photoreal.mjs renders/*.png --variants 2 --extra "золотой час, лёгкий туман в долине"
 //   node tools/photoreal.mjs --text "интерьер кухни-гостиной: дуб, камин, панорамные окна на реку"
 //
-// Ключ: переменная GEMINI_API_KEY (в облачной сессии Claude его подставляет прокси).
+// Ключ: переменная GEMINI_API_KEY или сетевой секрет окружения для generativelanguage.googleapis.com
+// (заголовок x-goog-api-key). В облачной сессии запускать с NODE_USE_ENV_PROXY=1.
 // Модель: GEMINI_IMAGE_MODEL (по умолчанию gemini-2.5-flash-image).
 
 import fs from 'node:fs';

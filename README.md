@@ -30,7 +30,7 @@
 2. **Фотореализм** (Google Gemini, нужен ключ `GEMINI_API_KEY`): кадр из модели перерисовывается
    в фото, геометрия сохраняется.
    ```bash
-   node tools/photoreal.mjs renders/facade-house-summer-1130.png --variants 2
+   NODE_USE_ENV_PROXY=1 node tools/photoreal.mjs renders/facade-house-summer-1130.png --variants 2
    node tools/photoreal.mjs --text "интерьер кухни-гостиной: дуб, камин, окна на реку"
    ```
 
