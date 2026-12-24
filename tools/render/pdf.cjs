@@ -39,7 +39,7 @@ figure{break-inside:avoid}figcaption{font-size:10.5pt;padding-top:1.5mm}ul{margi
 .stp h2{font-size:18pt;margin-bottom:3.5mm}.st{display:grid;grid-template-columns:118mm 1fr;gap:8mm;font-size:9.5pt;line-height:1.31}.st figcaption{font-size:9pt}
 .st figure+figure{margin-top:2.5mm;display:grid;grid-template-columns:62mm 1fr;grid-template-rows:auto 1fr;gap:0 4mm;break-inside:avoid}.st figure+figure img{grid-row:1/3}.st figure+figure figcaption{padding:0}.st .leg{color:inherit;padding-left:1.5em;font-size:8.6pt;margin:0;line-height:1.3}
 .tx h4{margin:2.6mm 0 .6mm;font-size:10.4pt}.tx .lead{font-size:11pt;margin:0}.tx li{margin:.3mm 0}.tx .no{margin:2.8mm 0 0!important;padding:1.8mm 3mm}.tx dl{display:grid;grid-template-columns:auto 1fr;margin:2.6mm 0 0;font-size:9.4pt;gap:.4mm 3mm}.tx dd,.tx ol,.tx ul{margin:0}.tx dt{color:var(--mut)}.tx .no{border:.5mm solid var(--larch);border-radius:1.5mm}.tx ul,.tx ol{padding-left:1.3em}
-.zim .lists{display:grid;grid-template-columns:1fr 1fr;gap:4mm 12mm;margin:0 0 4mm}.zim li{margin:0 0 2mm}
+.zim .lists{display:grid;grid-template-columns:1fr 1fr;gap:4mm 12mm;margin:0 0 4mm}.zim ol{padding-left:2em}.zim li{margin:0 0 2mm}
 .weld h3{font-size:14pt;margin:0 0 1mm}.weld p{margin:0}.weld .big{font-size:16pt}.weld{margin-bottom:7mm}.big-list{font-size:12pt}.big-list li{margin:0 0 3mm}.dec ul+h2{margin-top:8mm}
 table{font-size:9.5pt}.dec table{font-size:11pt}td,th{padding:1.5mm 3mm 1.5mm 0}tr{break-inside:avoid}td:nth-child(n+3){white-space:nowrap}`;
     document.head.append(st);
