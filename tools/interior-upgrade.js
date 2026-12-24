@@ -170,7 +170,7 @@
   const outdoor = () => cur?.room === 'Терраса';
   const roomLight = () => { if (!cur || outdoor()) return null; const p = parts[cur.part], i = p.D.rooms.findIndex((r) => inPoly(pos[0], pos[1], r)); if (i >= 0) cur.lum = p.lum[i]; return cur.lum; };
   const expose = (k = 1) => {   // глаз привыкает к яркости комнаты
-    if (!inside || !cur) return; const q = roomLight(); if (!q) { window.__visual?.refresh(); return; }
+    if (!inside || !cur) return; const q = roomLight(); if (!q) { window.__visual?.refresh(); if (outdoor() && uni.uLamp.value) renderer.toneMappingExposure *= 2.4; return; }   // вечером на террасе глаз привыкает к темноте
     const L = q[0] * uni.uDay.value + q[1] * uni.uLamp.value, e = clamp(Math.pow(KEY_LIGHT / Math.max(L, 1e-4), 0.75), 0.55, 7); renderer.toneMappingExposure = lerp(renderer.toneMappingExposure, e, k);
   };
   const KEY_LIGHT = 0.8;

@@ -10,7 +10,7 @@
   - Фасад, планировка, план 2D, слои, каркас, инженерка; земляные работы; солнце, тени, времена года.
 - `model/dom-v-ashty.html` — исходная модель владельца, не меняем.
 - `docs/audit.md` — аудит: что исправлено и что решить владельцу; отчёты ролей — `docs/audit/`.
-- **`interiors/index.html` — дизайн-проект**: три варианта отделки и мебели, рендеры, чертежи, бюджет, список покупок.
+- **`interiors/index.html` — дизайн-проект**: «Тёплый аул»: рендеры, 22 этапа стройки, зима, чертежи, список покупок.
   Для печати: `interiors/dizayn-proekt.pdf`, A4 (сборка: `NODE_PATH=$(npm root -g) node tools/render/pdf.cjs`).
   Рядом `мебель.md` (подбор с ценами), `products.json`, `plans/` (SVG), `renders/`.
 - `docs/konstrukcii-v3.md` — каркас, утепление, отопление холодного дома с телефона; что подтвердить у специалистов.
@@ -52,10 +52,10 @@ python3 tools/build-model.py && python3 tools/check-clearance.py
    ```bash
    python3 -m venv /tmp/bl && /tmp/bl/bin/pip install bpy
    node tools/render/export-scene.cjs /tmp/scene
-   /tmp/bl/bin/python tools/render/interior.py --exp /tmp/scene --var A --views living,kitchen --q final --out interiors/renders
+   /tmp/bl/bin/python tools/render/interior.py --exp /tmp/scene --var C --views living,kitchen --q final --out interiors/renders
    python3 tools/render/album.py
    ```
-   Ещё есть `bath.py` (баня) и `exterior.py` (фасад, терраса, парковка). Варианты отделки — `variants.py`, мебель — `furniture.py`.
+   Ещё есть `bath.py` (баня), `exterior.py` (фасад, терраса, двор, аллея), `steps.cjs` (кадры этапов из модели). Варианты отделки — `variants.py`, мебель — `furniture.py`.
    Кадр 1440×810 на 4 ядрах — несколько минут; черновик — `--q quick`.
 3. **Другой путь** (Google Gemini, нужен ключ `GEMINI_API_KEY`; ещё не проверен в работе): кадр из модели перерисовывается
    в фото, геометрия сохраняется.
