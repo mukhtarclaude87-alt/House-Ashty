@@ -192,6 +192,11 @@ def scene(exp, key, view):
     ex.load(lambda e: e["vis"] and e["path"] and not outside.SKIP.search(e["path"]) and not drop(e) and not far(e), mat)
     for o in bpy.data.objects:
         if o.type == "MESH" and o.name.startswith("terrain"): o.data.polygons.foreach_set("use_smooth", np.ones(len(o.data.polygons), bool))
+    # низ наличника и низ перемычки лежат в одной плоскости (чёрная щель) — опускаем наличник на 4 мм
+    for o in bpy.data.objects:
+        if o.type == "MESH" and o.name.startswith("house-one/interior") and any(m and m.name.startswith("дверь") for m in o.data.materials):
+            z = min((o.matrix_world @ v.co).z for v in o.data.vertices)
+            if abs(z - 2.07) < .006: o.matrix_world = Matrix.Translation((0, 0, -.004)) @ o.matrix_world
     finishes(P); ROOM[view](P)
     if view in ("hall",): pass
     return P

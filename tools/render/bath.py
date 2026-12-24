@@ -5,9 +5,9 @@ from interior import *
 
 LINDEN = T("#CDAE84", "#DABF98", "#E4CDA9") if False else variants.T("#C9A87C", "#D8BB92", "#E3CAA5")
 VIEWS_B = {
-    "rest":  dict(cam=(-2.68, -.5, 1.36), look=(.1, .12), lens=16.5, shift=-.08, ev=-.5),
+    "rest":  dict(cam=(-2.2, -.95, 1.36), look=(-.1, .45), lens=15.5, shift=-.08, ev=-.5),
     "steam": dict(cam=(.33, -.17, 1.42), look=(2.5, 1.2), lens=16.5, shift=-.07, ev=.5),
-    "wash":  dict(cam=(.32, -.5, 1.4), look=(2.7, -1.45), lens=17, shift=-.08, ev=.3),
+    "wash":  dict(cam=(.62, -.42, 1.4), look=(2.75, -1.6), lens=16, shift=-.08, ev=.3),
 }
 
 
