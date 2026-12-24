@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1164 754" font-family="Arial, sans-serif" fill="#1d2324"><rect width="100%" height="100%" fill="#fff"/><text x="24" y="34" font-size="24" font-weight="700">4. Полы и отделка</text><text x="24" y="58" font-size="15" fill="#6d7472">Площади — из модели. Дом зимой стоит холодным, поэтому везде керамогранит на эластичном клее.</text><g transform="translate(0,44)">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1164 754" font-family="Arial, sans-serif" fill="#1d2324"><rect width="100%" height="100%" fill="#fff"/><text x="24" y="34" font-size="24" font-weight="700">4. Полы и отделка</text><text x="24" y="58" font-size="15" fill="#6d7472">Площади — из модели. В комнатах ламинат на подложке для тёплого пола, там где вода и снег — плитка.</text><g transform="translate(0,44)">
 <rect x="61.5" y="233.7" width="705.2" height="299.3" rx="0" fill="#e3cda8" stroke="none" stroke-width="0" />
 <rect x="270.6" y="82.0" width="266.5" height="184.5" rx="0" fill="#e3cda8" stroke="none" stroke-width="0" />
 <rect x="774.9" y="82.0" width="328.0" height="451.0" rx="0" fill="#e3cda8" stroke="none" stroke-width="0" />
@@ -115,8 +115,8 @@
 <line x1="680.6" y1="85.3" x2="766.7" y2="85.3" stroke="#5f7a62" stroke-width="7" stroke-dasharray=""/>
 <line x1="545.3" y1="114.0" x2="627.3" y2="114.0" stroke="#5f7a62" stroke-width="7" stroke-dasharray=""/>
 <text x="504.3" y="31.3" font-size="12" fill="#1d2324" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke"></text>
-<text x="451.0" y="423.4" font-size="15" fill="#6b4d28" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">керамогранит под дуб 20×120, 58 м²</text>
-<text x="938.9" y="427.6" font-size="15" fill="#6b4d28" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">керамогранит</text>
-<text x="164.0" y="115.2" font-size="13" fill="#1d2324" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">керамогранит R10, 10 м²</text>
-<text x="24" y="650" font-size="13.5">Зелёная линия — акцентная плитка (душ, стена унитаза). Стены санузлов: плитка до 1,2 м в туалете, до потолка в душе; гидроизоляция пола и душа обязательна.</text><text x="24" y="670" font-size="13.5">Основание под плитку — жёсткий чёрный пол без прогиба, шов у каждой стены 8–10 мм и деформационный шов в дверях.</text>
+<text x="451.0" y="423.4" font-size="15" fill="#6b4d28" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">ламинат 33 класс, 8 мм, 58 м²</text>
+<text x="938.9" y="427.6" font-size="15" fill="#6b4d28" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">ламинат</text>
+<text x="164.0" y="115.2" font-size="13" fill="#1d2324" text-anchor="middle" font-weight="400" stroke="#fff" stroke-width="3" paint-order="stroke">плитка R10, 10 м²</text>
+<text x="24" y="650" font-size="13.5">Зелёная линия — акцентная плитка (душ, стена унитаза). Стены санузлов: плитка до 1,2 м в туалете, до потолка в душе; гидроизоляция пола и душа обязательна.</text><text x="24" y="670" font-size="13.5">Ламинат: у стен, печи и труб зазор 10–15 мм, разрыв в каждой двери, доски вдоль дома. Поверхность не теплее +27 °C. Под плиткой — эластичный клей.</text>
 </g></svg>

@@ -9,7 +9,7 @@ S = json.loads((root / "tools/assets/stages.json").read_text(encoding="utf-8")) 
 S = dict(etapy=[{k: v for k, v in e.items() if k not in ("kam", "grafik", "vid")} for e in S["etapy"]], uzly={k: dict(imya=u["imya"], podpisi=[x[0] for x in u["podpisi"]]) for k, u in S["uzly"].items()})
 have = sorted(str(f.relative_to(d)) for f in [*d.glob("renders/*.jpg"), *d.glob("renders/steps/*.jpg"), *d.glob("plans/*.svg"), *d.glob("plan-*.svg")])
 js = lambda o: json.dumps(o, ensure_ascii=False).replace("</", "<\\/")
-s = (pathlib.Path(__file__).parent / "album.html").read_text(encoding="utf-8").replace("__HAVE__", js(have)).replace("__PRODUCTS__", js(P)).replace("__STAGES__", js(S))
+s = (pathlib.Path(__file__).parent / "album.html").read_text(encoding="utf-8").replace("__HAVE__", js(have)).replace("__PRODUCTS__", js(P)).replace("__STAGES__", js(S)).replace("__DIY__", js(json.loads((root / "tools/assets/svoimi.json").read_text(encoding="utf-8"))))
 (d / "index.html").write_text(s, encoding="utf-8"); print("interiors/index.html", len(s) // 1024, "КБ; картинок", len(have))
 
 # Один файл для отправки: та же страница, картинки вшиты внутрь (в git не хранится)

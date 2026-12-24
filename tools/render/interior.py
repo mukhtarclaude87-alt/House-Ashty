@@ -4,12 +4,14 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ashty import *
 from furniture import *
 import outside, variants
+import crafts as K
 
 # вид: камера, куда смотрит, объектив, сдвиг, отсечение ближней плоскостью, экспозиция
 VIEWS = {
     "living":  dict(cam=(2.1, .55, 1.4), look=(-5.2, -2.3), lens=18.5, shift=-.055),
     "kitchen": dict(cam=(-2.95, -1.75, 1.42), look=(-2.3, 2.6), lens=22, shift=-.06),
     "dining":  dict(cam=(-6.1, .3, 1.42), look=(-3.0, -2.75), lens=19, shift=-.07),
+    "craft":   dict(cam=(-2.75, -2.05, 1.45), look=(-4.95, .5), lens=21, shift=-.01),
     "stove":   dict(cam=(-3.35, .1, 1.3), look=(2.2, -1.75), lens=23, shift=-.06),
     "bed":     dict(cam=(2.62, -2.5, 1.38), look=(5.2, -.5), lens=18.5, shift=-.09),
     "kids":    dict(cam=(2.36, .95, 1.5), look=(6.3, 1.42), lens=19, shift=-.09, clip=.68),
@@ -67,6 +69,7 @@ def living(P):
         chair(P).place(-4.6, -1.12 + s * 1.12, 180 if s > 0 else 0)
     if P["pendant"] == "dome3":
         for s in (-1, 0, 1): pendant(P, 1.02, "dome").place(-4.6, -1.12 + s * .52, 0, 2.6)
+    elif P["key"] == "C": K.lath_lamp(P, 1.3, .55).place(-4.6, -1.12, 90, 2.53)
     elif P["pendant"] == "weave": pendant(P, .95).place(-4.6, -1.12, 0, 2.53)
     else:
         for s in (-1, 1): pendant(P, 1.0).place(-4.6, -1.12 + s * .45, 0, 2.6)
@@ -82,15 +85,16 @@ def living(P):
         if o.name.startswith("подушка_"): bpy.data.objects.remove(o)
     seat = [o for o in s.parts if o.name.startswith("диван")]; bpy.context.view_layer.update()
     s0.cloth(.62, 1.35, .27, -.88, .98, P["throw"], [o for o in seat if len(o.data.polygons) > 30], rot=0, thick=.008, stiff=.5, frames=34, res=.035)
-    X, Y = -.45, -1.95; coffee(P).place(X, Y, 90); c = Item("на столике"); books(P, c, X - .12, Y + .15, .405, .01); [c.box(.2 - i * .02, .27 - i * .03, .025, X + .02, Y - .12, .404 + i * .025, P["books"][k], .002, rot=(0, 0, .12 * i)) for i, k in enumerate((2, 5, 1))]; mug(P, c, X + .08, Y + .2, .404, P["ceramic"][0]); c.lathe([(0, .008), (.06, .008), (.1, .035), (.103, .035), (.065, 0), (0, 0)], X + .03, Y - .1, .48, P["ceramic"][1])
+    X, Y = -.45, -1.95; (K.slab_table(P) if P["key"] == "C" else coffee(P)).place(X, Y, 90); c = Item("на столике"); books(P, c, X - .12, Y + .15, .405, .01); [c.box(.2 - i * .02, .27 - i * .03, .025, X + .02, Y - .12, .404 + i * .025, P["books"][k], .002, rot=(0, 0, .12 * i)) for i, k in enumerate((2, 5, 1))]; mug(P, c, X + .08, Y + .2, .404, P["ceramic"][0]); c.lathe([(0, .008), (.06, .008), (.1, .035), (.103, .035), (.065, 0), (0, 0)], X + .03, Y - .1, .48, P["ceramic"][1])
     stove(P).place(1.78, -1.96, 90); stove_guard(P)
     tv(P, .97, .56).place(-2.375, -2.66, 0, 1.25); k = Item("кронштейн ТВ"); k.box(.2, .02, .2, -2.375, -2.74, 1.15, P["black"], .002); k.box(.05, .06, .05, -2.375, -2.705, 1.225, P["black"], .002)
     tv_unit(P, .96, .28).place(-2.375, -2.58, 0); b = Item("на тумбе"); jar(b, -2.72, -2.6, .503, .06, .19, P["vase"]); books(P, b, -2.3, -2.6, .503, .22, .2, 3)
-    if VIEW != "dining": plant(P, 1.55, 3).place(-6.0, .12, 0)
+    if VIEW not in ("dining",): plant(P, 1.55, 3).place(-6.0, .12, 0)
     plant(P, .5, 5, "bush", 34, leaf=(.05, .08)).place(-3.4, -2.86, 0, .352); plant(P, .42, 9, "bush", 30, leaf=(.05, .08)).place(1.35, -2.86, 0, .352) if P["key"] == "A" else None
-    picture(P, .5, .7, P["pic"][0]).place(-4.95, .5, 180, 1.62); picture(P, .5, .7, P["pic"][1]).place(-4.32, .5, 180, 1.62)
+    if P["key"] == "C": K.rosette(P).place(-4.62, .498, 180, 1.62)
+    else: picture(P, .5, .7, P["pic"][0]).place(-4.95, .5, 180, 1.62); picture(P, .5, .7, P["pic"][1]).place(-4.32, .5, 180, 1.62)
     for x, y in ((-5.4, -1.9), (-5.4, -.2), (-3.2, -1.9), (-3.0, .9), (-1.9, 1.35), (-.7, .35), (.9, -.3), (.9, -1.9), (-1.1, -1.9)): spot(P).place(x, y, 0, 2.6)
-    floor_lamp(P).place(.95, -.42)
+    K.driftwood_lamp(P).place(-1.95, -.5) if P["key"] == "C" else floor_lamp(P).place(.95, -.42)
 
 
 def stove_guard(P):
@@ -108,12 +112,15 @@ def floor_lamp(P):
 
 def bedroom(P):
     bed(P).place(4.3, -1.12, 180)
-    nightstand(P, .24, .28).place(3.3, -.2, 180); nightstand(P, .4).place(5.42, -.26, 180); [sconce(P).place(x, -.05, 180, 1.28) for x in (3.36, 5.42)]
+    if P["key"] == "C": K.stump(P, .26, .48, 2).place(3.28, -.2); K.stump(P, .4, .48, 1).place(5.42, -.27)
+    else: nightstand(P, .24, .28).place(3.3, -.2, 180); nightstand(P, .4).place(5.42, -.26, 180)
+    [sconce(P).place(x, -.05, 180, 1.28) for x in (3.36, 5.42)]
     t = Item("тумбы"); [t.box(.15, .21, .024, 5.46, -.28, .5 + i * .024, P["books"][k], .002, rot=(0, 0, .2 * i)) for i, k in enumerate((3, 6))]; mug(P, t, 3.3, -.18, .5, P["ceramic"][1])
     wardrobe(P, 1.55).place(6.05, -.825, 90); desk(P, 1.02, .6).place(6.05, -2.2, 90); office_chair(P).place(5.42, -2.15, 90 + 180 + 15)
     n = Item("ноутбук"); n.box(.22, .32, .014, 6.0, -2.2, .75, P["metal"], .004); n.box(.01, .32, .21, 6.12, -2.2, .76, P["metal"], .003, rot=(0, .2, 0)); n.box(.002, .3, .19, 6.108, -2.2, .77, P["screen"], 0, rot=(0, .2, 0)); jar(n, 6.22, -1.82, .75, .05, .14, P["vase"])
     rug(P, 2.3, 1.3, P["rug"]).place(4.3, -1.95, 0)
-    picture(P, .7, .5 * 1.0, P["pic"][1]).place(4.3, -.05, 180, 1.62)
+    if P["key"] == "C": K.rope_picture(P, 1.32, .62).place(4.3, -.05, 180, 1.6)
+    else: picture(P, .7, .5 * 1.0, P["pic"][1]).place(4.3, -.05, 180, 1.62)
     for x, y in ((3.0, -2.2), (5.2, -2.2), (5.2, -1.2), (3.0, -1.2)): spot(P).place(x, y, 0, 2.6)
     plant(P, .95, 8, "ficus", 50, leaf=(.05, .1)).place(2.62, -2.4)
 
@@ -136,11 +143,13 @@ def kids(P):
 
 def hall(P):
     W = Item("шкафы"); wardrobe(P, .8, .6, 2.4, 2).place(-5.95, 2.45, 180); wardrobe(P, 1.05).place(-5.025, 2.45, 180); d = Item("сушильный шкаф"); d.box(.595, .58, 1.85, 0, -.01, 0, P["washer"], .008); d.box(.58, .02, 1.7, 0, .29, .04, P["washer"], .006); d.box(.4, .004, .06, 0, .302, 1.64, P["black_glass"], .001); d.box(.02, .03, .4, -.24, .315, .85, P["black"], .004); d.place(-4.2, 2.45, 180); panel("антресоль", (-4.5, 2.16, 1.88), (-3.9, 2.75, 2.4), P["wardrobe"])
-    b = Item("скамья"); sh = P["table_top"]; b.box(.9, .35, .04, -5.15, .775, .42, sh, .004); [b.box(.03, .33, .42, -5.15 + s * .42, .775, 0, P["steel"], .002) if P["key"] == "B" else b.box(.035, .33, .42, -5.15 + s * .425, .775, 0, sh, .003) for s in (-1, 1)]; b.box(.86, .3, .02, -5.15, .775, .16, sh, .002); b.cushion(.88, .34, .06, -5.15, .775, .455, P["cush"][0], p=9, puff=.4, wrinkle=.002)
-    b.box(1.0, .02, .09, -5.15, .61, 1.62, sh, .003); [b.cyl(.008, .07, -5.55 + i * .2, .65, 1.64, P["black"], rot=(math.pi / 2, 0, 0)) for i in range(5)]
+    if P["key"] == "C": K.half_log(P, .95).place(-5.15, .795); K.branch_hooks(P).place(-5.15, .6, 0, 1.66)
+    else:
+        b = Item("скамья"); sh = P["table_top"]; b.box(.9, .35, .04, -5.15, .775, .42, sh, .004); [b.box(.03, .33, .42, -5.15 + s * .42, .775, 0, P["steel"], .002) if P["key"] == "B" else b.box(.035, .33, .42, -5.15 + s * .425, .775, 0, sh, .003) for s in (-1, 1)]; b.box(.86, .3, .02, -5.15, .775, .16, sh, .002); b.cushion(.88, .34, .06, -5.15, .775, .455, P["cush"][0], p=9, puff=.4, wrinkle=.002)
+        b.box(1.0, .02, .09, -5.15, .61, 1.62, sh, .003); [b.cyl(.008, .07, -5.55 + i * .2, .65, 1.64, P["black"], rot=(math.pi / 2, 0, 0)) for i in range(5)]
     for i, x in enumerate((-5.5, -5.12, -4.78)): coat(P, P["coats"][i], i, (.82, .74, .5)[i]).place(x, .63, 0, 1.62)
     bt = [principled("сапог1", hexc("#3C3A36"), .6), principled("сапог2", hexc("#A07B3E"), .7), principled("сапог3", hexc("#5B3A28"), .6)]
-    for i in range(6): boot(P, bt[i // 2], .14 - .02 * (i % 3)).place(-5.48 + i * .125, .78, 0, .18 if i < 6 else 0)
+    for i in range(6): boot(P, bt[i // 2], .14 - .02 * (i % 3)).place(-5.48 + i * .125, .79, 0, 0 if P["key"] == "C" else .18)
     m = Item("коврик"); m.box(.6, .95, .012, -5.95, 1.2, 0, principled("коврик", (.03, .03, .03), 1.), .004); it = Item("зеркало"); it.box(.006, .5, 1.5, -3.905 - .005, 1.9, .5, principled("зеркало", (.92, .93, .93), .02, 1.), 0) if False else None
     for x in (-5.6, -4.6): spot(P).place(x, 1.4, 0, 2.6)
 
@@ -161,8 +170,13 @@ def shower_room(P):
 def wc(P):
     toilet(P).place(.05, 2.09, 180); b = Item("кнопка"); b.box(.24, .012, .16, .05, 2.345, 1.0, P["black"], .003)
     c = Item("шкаф инженерки"); [c.box(.496, .02, 1.18, .05 + s * .249, 2.345, 1.402, P["wardrobe"], .0015) for s in (-1, 1)]; [c.box(.012, .02, .16, .05 + s * .04, 2.325, 1.45, P["black"], .003) for s in (-1, 1)]; c.box(1., .03, .02, .05, 2.36, 1.39, P["table_top"], .002)
-    basin(P, .42, .27, .12).place(-.31, 1.76, 270, .76); r = Item("прочее"); r.box(.25, .4, .03, -.32, 1.76, .73, P["table_top"], .003); m = r.lathe([(0, .0), (.21, 0), (.215, .01), (.2, .016), (0, .016)], -.442, 1.76, 1.5, principled("зеркало", (.92, .93, .93), .015, 1.), M=Matrix.Rotation(math.pi / 2, 4, "Y")); r.lathe([(.205, 0), (.22, 0), (.22, .022), (.205, .022)], -.442, 1.76, 1.5, P["black"], M=Matrix.Rotation(math.pi / 2, 4, "Y"))
-    r.cyl(.055, .1, .5, 2.0, .7, P["linen"], rot=(math.pi / 2, 0, 0)); r.box(.02, .14, .02, .53, 2.0, .75, P["black"], .003); towel(P, P["towels"][0], .3, .5).place(-.42, 1.3, 270, 1.35)
+    r = Item("прочее"); my = 1.6 if P["key"] == "C" else 1.76
+    if P["key"] == "C": K.kazan(P, .3, .15).place(-.442, my, 270)
+    else: basin(P, .42, .27, .12).place(-.31, my, 270, .76); r.box(.25, .4, .03, -.32, my, .73, P["table_top"], .003)
+    r.lathe([(0, .0), (.21, 0), (.215, .01), (.2, .016), (0, .016)], -.442, my, 1.5, principled("зеркало", (.92, .93, .93), .015, 1.), M=Matrix.Rotation(math.pi / 2, 4, "Y"))
+    if P["key"] == "C": K.rope_ring(r, (-.432, my, 1.5), .22, .011, K.mats(P)["rope"])
+    else: r.lathe([(.205, 0), (.22, 0), (.22, .022), (.205, .022)], -.442, my, 1.5, P["black"], M=Matrix.Rotation(math.pi / 2, 4, "Y"))
+    r.cyl(.055, .1, .5, 2.0, .7, P["linen"], rot=(math.pi / 2, 0, 0)); r.box(.02, .14, .02, .53, 2.0, .75, P["black"], .003); towel(P, P["towels"][0], .3, .5).place(-.42, 1.17, 270, 1.35)
     for y in (1.35, 2.0): spot(P).place(.05, y, 0, 2.6)
 
 
@@ -192,7 +206,7 @@ def door(P, A, C, lo, hi, h, hinge, swing, glazed, mat, leaf=True, ang=83):
     P0 = (C + swing * (T / 2 + .012), q) if A == "x" else (q, C + swing * (T / 2 + .012)); lf.place(*P0, math.degrees(math.atan2(d.y, d.x)))
 
 
-ROOM = dict(living=living, kitchen=living, dining=living, stove=living, bed=bedroom, kids=kids, hall=hall, shower=shower_room, wc=wc)
+ROOM = dict(living=living, kitchen=living, dining=living, craft=living, stove=living, bed=bedroom, kids=kids, hall=hall, shower=shower_room, wc=wc)
 
 
 VIEW = ""
@@ -240,7 +254,7 @@ def light(view):
         c = dict(hall=(-5.1, 1.6), shower=(1.4, 1.75), wc=(.05, 1.6))[view]; l = bpy.data.lights.new("л", "AREA"); l.size = .7; l.energy = dict(hall=55, shower=42, wc=26)[view]; l.color = (1, .86, .70); o = bpy.data.objects.new("л", l); bpy.context.scene.collection.objects.link(o); o.location = (*c, 2.55); o.visible_camera = False; o.visible_glossy = False
 
 
-EXPO = dict(living=-1.35, kitchen=-.6, dining=-1.4, stove=-1.3, bed=-1.2, kids=1.05, hall=-.1, shower=.2, wc=.3)
+EXPO = dict(craft=-.75, living=-1.35, kitchen=-.6, dining=-1.4, stove=-1.3, bed=-1.2, kids=1.05, hall=-.1, shower=.2, wc=.3)
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(); a.add_argument("--exp", required=True); a.add_argument("--var", default="A"); a.add_argument("--views", default="living"); a.add_argument("--out", default="."); a.add_argument("--q", default="draft"); a.add_argument("--ev", type=float); A = a.parse_args()

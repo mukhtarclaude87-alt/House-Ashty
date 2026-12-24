@@ -181,7 +181,7 @@
       const xs = r.poly.map((p) => p[0]), ys = r.poly.map((p) => p[1]);
       const rx0 = Math.min(...xs), rx1 = Math.max(...xs), ry0 = Math.min(...ys), ry1 = Math.max(...ys);
       box(M.osb, rx0, rx1, ry0, ry1, F - 0.02, F - 0.004, s19, s19, 'Жёсткие плиты с пазами');
-      box(M.gvl, rx0, rx0 + 1.3, ry0, ry1, F - 0.004, F + 0.012, s19, s19, 'ГВЛ 10 мм — основание под плитку');
+      box(M.gvl, rx0, rx0 + 1.3, ry0, ry1, F - 0.004, F + 0.012, s19, s19, 'ГВЛ 10 мм — основание под ламинат');
       let k = 0; for (let y = ry0 + 0.15; y < ry1 - 0.1; y += 0.15, k++) {
         box(M.pipe, rx0 + 0.15, rx1 - 0.15, y - 0.009, y + 0.009, F - 0.004, F + 0.014, s19, s19, 'Труба PE-Xa 16, шаг 150 мм');
         if (y + 0.15 < ry1 - 0.1) { const x = k % 2 ? rx0 + 0.15 : rx1 - 0.15; box(M.pipe, x - 0.009, x + 0.009, y, y + 0.15, F - 0.004, F + 0.014, s19, s19, 'Труба PE-Xa 16'); }

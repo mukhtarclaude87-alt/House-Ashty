@@ -765,7 +765,7 @@
   "url": "https://volgograd.lemanapro.ru/catalogue/tumby-prikrovatnye/dub/",
   "status": "unverified",
   "diy": false,
-  "note": "Ссылка на раздел. ФТ-40 «орех» — 4 590 ₽, закончилась."
+  "note": "Ссылка на раздел. ФТ-40 «орех» — 4 590 ₽, закончилась. Запасной вариант: в проекте C это делаем сами, см. «Своими руками»."
  },
  {
   "id": "wardrobe-160",
@@ -993,7 +993,7 @@
   "url": "https://moscow.petrovich.ru/catalog/12106/",
   "status": "unverified",
   "diy": true,
-  "note": "ОЦЕНКА. Труба 25×25/40×20, доска сосна или лиственница."
+  "note": "ОЦЕНКА. Труба 25×25/40×20, доска сосна или лиственница. Запасной вариант: в проекте C это делаем сами, см. «Своими руками»."
  },
  {
   "id": "drying",
@@ -1074,7 +1074,7 @@
   "url": "https://market.yandex.ru/category/tumby-s-rakovinoy-40-sm",
   "status": "unverified",
   "diy": false,
-  "note": "Ссылка на раздел. Глубина 22 см — дверь не заденет."
+  "note": "Ссылка на раздел. Глубина 22 см — дверь не заденет. Запасной вариант: в проекте C это делаем сами, см. «Своими руками»."
  },
  {
   "id": "shower-corner",
@@ -1282,18 +1282,18 @@
    "C"
   ],
   "room": "отделка",
-  "role": "пол: керамогранит под дерево, м²",
-  "name": "Kerald Dreaftwood Teak 20×120, тёмно-коричневый, матовый",
-  "brand": "Kerald",
-  "w": 1.2,
-  "d": 0.2,
-  "h": 0.009,
-  "price_rub": 2415,
-  "price_date": null,
-  "url": "https://lemanapro.ru/catalogue/keramogranit/pod-derevo/",
+  "role": "пол: ламинат, м²",
+  "name": "«Дуб Маджоре», 33 класс, 8 мм, фаска, вода 72 часа, уп. 1,596 м²",
+  "brand": "Лемана ПРО",
+  "w": null,
+  "d": null,
+  "h": 0.008,
+  "price_rub": 1081,
+  "price_date": "2026-12-24",
+  "url": "https://lemanapro.ru/product/laminat-dub-madzhore-vodostoykost-72-chasa-33-klass-tolshchina-8-mm-s-faskoy-1596-m-89071056/",
   "status": "unverified",
   "diy": false,
-  "note": "Нужно ≈58 м² + 10 % на подрезку. Проверить в карточке: класс скольжения R10, толщину, наличие в Махачкале. Ссылка ведёт в раздел."
+  "note": "Нужно ≈ 62 м² с подрезкой, ≈ 67 тыс. ₽. Оттенок сверить с рендером и проверить допуск на тёплый пол. Производители ламината требуют постоянные 15–27 °C: в холодном зимой доме гарантии не будет."
  },
  {
   "id": "floor-c-alt",
@@ -1301,18 +1301,18 @@
    "C"
   ],
   "room": "отделка",
-  "role": "пол: керамогранит, м² (дешевле)",
-  "name": "Vitra Alice 20×120, орех, матовый, R10",
-  "brand": "Vitra",
-  "w": 1.2,
-  "d": 0.2,
-  "h": 0.009,
-  "price_rub": 2140,
+  "role": "пол: ламинат, м² (дешевле)",
+  "name": "«Дуб миллениум коричневый», 33 класс, 8 мм, уп. 2,131 м²",
+  "brand": "Лемана ПРО",
+  "w": null,
+  "d": null,
+  "h": 0.008,
+  "price_rub": 528,
   "price_date": "2026-12-24",
-  "url": "https://lemanapro.ru/catalogue/keramogranit/r10/",
+  "url": "https://ufa.lemanapro.ru/product/laminat-dub-millenium-korichnevyy-33-klass-tolshchina-8-mm-2131-m-81953449/",
   "status": "unverified",
   "diy": false,
-  "note": "Из раздела R10. Проверить наличие и доставку. Ссылка ведёт в раздел."
+  "note": "Цена за м², Уфа. Влагостойкость не подтверждена."
  },
  {
   "id": "tile-ab",
@@ -1565,7 +1565,7 @@
   "url": "https://market.yandex.ru/category/lyustry-iz-rotanga",
   "status": "unverified",
   "diy": false,
-  "note": "Ссылка на раздел. 1 213–4 614 ₽."
+  "note": "Ссылка на раздел. 1 213–4 614 ₽. Запасной вариант: в проекте C это делаем сами, см. «Своими руками»."
  },
  {
   "id": "spot",

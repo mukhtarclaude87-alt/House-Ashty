@@ -2,6 +2,7 @@
 import math, random
 from mathutils import Vector
 import furniture as F
+import crafts as K
 from ashty import hexc, principled
 
 Z = -.17
@@ -39,6 +40,7 @@ def terrace(P):
     for s in (0, 1): F.boot(P, principled("сапог уличный", hexc("#3E4A3A"), .5), .26 - .05 * 0).place(-6.78, .42 - s * .13, 90, Z)
     for y in (.45, 1.95):
         l = F.Item("фонарь"); X = -6.66; l.box(.03, .1, .16, X, y, 1.72, P["black"], .004); l.box(.13, .11, .02, X - .08, y, 1.93, P["black"], .003); l.box(.13, .11, .014, X - .08, y, 1.69, P["black"], .003); [l.box(.008, .008, .23, X - .08 + a * .055, y + e * .045, 1.7, P["black"], 0) for a in (-1, 1) for e in (-1, 1)]; l.lathe([(0, 0), (.022, .012), (.027, .04), (.02, .07), (0, .08)], X - .08, y, 1.76, P["bulb"], 16)
+    [K.stump(P, .4, .44, 3 + i, "пень террасы").place(x, y, 0, Z) for i, (x, y) in enumerate(((-7.2, -2.45), (-9.75, -2.5)))]
     q = F.pendant(P, .95, "weave"); q.name = "подвес террасы"; q.place(x0, y0, 0, 2.82)
 
 

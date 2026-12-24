@@ -12,11 +12,13 @@ const { chromium } = require('playwright'), path = require('path'), d = path.res
     const four = (h, a) => { for (let i = 0; i < a.length; i += 4) page(i ? '' : h, `<div class="c2${i ? ' tall2' : ''}">${a.slice(i, i + 4).join('')}</div>`); };
     page('', `<img src="renders/C-out-evening.jpg"><div><h1>${$('h1').innerHTML}</h1>${$('header p').outerHTML}</div>`, 'cover');
     const wet = figs('#rt'), rooms = figs('#r'); four('Комнаты', rooms); page('', `<div class="wet">${wet.join('')}</div>`);
+    page($('#svoimi h2').textContent, lead('svoimi') + `<ol class="toc">${$$('#q .step summary').map((x) => `<li><b>${x.querySelector('b').textContent}</b> · ${x.querySelector('small').textContent}</li>`).join('')}</ol>`);
+    for (const s of $$('#q .step')) page(s.querySelector('b').textContent + ' · ' + s.querySelector('small').textContent, `<div class="st"><div>${[...s.querySelectorAll('figure')].map(fig).join('')}</div><div class="tx">${s.querySelectorAll('.sb>div')[1].innerHTML}</div></div>`, 'stp diy');
     four('Фасад и терраса', figs('#f')); four('Баня', figs('#b')); four('Участок', figs('#c'));
     page('', figs('#g')[0], 'plan');
     // оглавление стройки, затем лист на каждый шаг
-    page($('#etapy h2').textContent, lead('etapy') + `<ol class="toc">${$$('.step summary').map((x) => `<li><b>${x.querySelector('b').textContent}</b> · ${x.querySelector('small').textContent}</li>`).join('')}</ol>`);
-    for (const s of $$('.step')) {
+    page($('#etapy h2').textContent, lead('etapy') + `<ol class="toc">${$$('#s .step summary').map((x) => `<li><b>${x.querySelector('b').textContent}</b> · ${x.querySelector('small').textContent}</li>`).join('')}</ol>`);
+    for (const s of $$('#s .step')) {
       const [l, r] = s.querySelectorAll('.sb>div'), f = [...l.querySelectorAll('figure')].map(fig);
       page(s.querySelector('i').textContent + '. ' + s.querySelector('b').textContent, `<div class="st"><div class="n${f.length}">${f.join('')}</div><div class="tx">${r.innerHTML}</div></div>`, 'stp');
     }
@@ -35,6 +37,7 @@ figure{break-inside:avoid}figcaption{font-size:10.5pt;padding-top:1.5mm}ul{margi
 .cover{page:cover;height:209mm;background:var(--deep);color:#f4f1ea;overflow:hidden}.cover img{height:150mm;object-fit:cover}.cover div{display:grid;grid-template-columns:1fr 1fr;gap:12mm;padding:12mm 16mm;align-items:start}.cover h1{font-size:27pt}.cover p{font-size:13pt;margin:0}
 .c2{display:grid;grid-template-columns:1fr 1fr;gap:4mm 6mm}.c2 img{height:71mm;object-fit:cover}.tall2 img{height:78mm}.c2 img[src*="wash"]{object-fit:contain;object-position:left}
 .wet{display:flex;gap:10mm}.wet img{height:165mm;width:auto}
+.diy .st{font-size:12pt;line-height:1.4;grid-template-columns:140mm 1fr}
 .plan img{height:172mm;object-fit:contain}.toc{padding-left:2.2em;columns:2;column-gap:14mm;font-size:13pt;margin-top:6mm}.toc li{margin:0 0 3.2mm;break-inside:avoid}
 .stp h2{font-size:18pt;margin-bottom:3.5mm}.st{display:grid;grid-template-columns:118mm 1fr;gap:8mm;font-size:9.5pt;line-height:1.31}.st figcaption{font-size:9pt}
 .st figure+figure{margin-top:2.5mm;display:grid;grid-template-columns:62mm 1fr;grid-template-rows:auto 1fr;gap:0 4mm;break-inside:avoid}.st figure+figure img{grid-row:1/3}.st figure+figure figcaption{padding:0}.st .leg{color:inherit;padding-left:1.5em;font-size:8.6pt;margin:0;line-height:1.3}

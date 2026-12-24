@@ -173,7 +173,7 @@ def add_panels(lm):
     ob = lm.mesh() if False else None
     lm.pack(); tmp = lm.mesh(); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get()
     for name, lo, hi, mat in PANELS:
-        d = hi - lo; ax = int(np.argmin(d)); o = [i for i in range(3) if i != ax]; sides = [s for s in (-1, 1) if visible(lo, hi, ax, s, None, dg)] or [1]
+        d = hi - lo; ax = int(np.argmin(d)); o = [i for i in range(3) if i != ax]; sides = [-1] if name.startswith("потолок") else [s for s in (-1, 1) if visible(lo, hi, ax, s, None, dg)] or [1]
         for s in sides:
             u, v = Vector((0, 0, 0)), Vector((0, 0, 0)); u[o[0]] = 1; v[o[1]] = 1; P0 = Vector(lo); P0[ax] = (hi if s > 0 else lo)[ax]
             if u.cross(v)[ax] * s < 0: P0[o[0]] = hi[o[0]]; u = -u
@@ -483,6 +483,7 @@ def main():
         for p in me.polygons:
             c = np.array(p.center) + np.array(p.normal) * .03; ix = list(p.vertices); q = uv[list(p.loop_indices)]
             if len(ix) != 4 or not (x0 < c[0] < x1 and y0 < c[1] < y1): continue
+            if A.part == "bath" and not J["lum"] and p.normal[2] < -.5: continue   # потолок закрыт спилами
             if (x1 - x0) * (y1 - y0) > 20 and not (c[1] < .9 or -3.8 < c[0] < -.55): continue
             for a in g:
                 for b in g: t = (q[0] * (1 - a) + q[1] * a) * (1 - b) + (q[3] * (1 - a) + q[2] * a) * b; smp.append((t[0], t[1], p.area))

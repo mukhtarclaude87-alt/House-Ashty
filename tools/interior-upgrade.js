@@ -61,7 +61,7 @@
         const s = tone[k] * (1 - m.stone * clamp((b - 0.42) * 2.6)) * (0.97 + 0.06 * b); return C.map((c, q) => lerp(G[q] * (0.92 + 0.16 * b), c * s, t));
       }), nx * m.w, ny * m.h];
     },
-    plaster(m) { noise(); const p = (m.patch || 0.02) * 0.45, s = field(N, N, 24, 40, 3, 21); return [canvas(N, N, (x, y) => { const i = y * N + x, v = 235 * (1 - p * 1.3 * (clamp((blot[i] - 0.3) * 2.4) - 0.5)) * (0.985 + 0.05 * (s[i] - 0.5)); return [v, v, v]; }), 1.7, 1.7]; },
+    plaster(m) { noise(); const p = (m.patch || 0.02) * 0.26, s = field(N, N, 24, 40, 3, 21); return [canvas(N, N, (x, y) => { const i = y * N + x, v = 235 * (1 - p * 1.3 * (clamp((blot[i] - 0.3) * 2.4) - 0.5)) * (0.985 + 0.05 * (s[i] - 0.5)); return [v, v, v]; }), 1.7, 1.7]; },
     fabric(m) { const n = field(256, 256, 60, 60, 2, 3), q = m.coarse ? 24 : 48; return [canvas(256, 256, (x, y) => { const a = Math.sin(x / 256 * q * 6.2832), b = Math.sin(y / 256 * q * 6.2832), v = 205 + 22 * (((x / 256 * q * 2 | 0) + (y / 256 * q * 2 | 0)) % 2 ? a : b) + 60 * (n[y * 256 + x] - 0.5); return [v, v, v]; }), m.coarse ? 0.09 : 0.11, m.coarse ? 0.09 : 0.11]; },
   };
   const TINTED = { plaster: 1.09, fabric: 1.22 };
