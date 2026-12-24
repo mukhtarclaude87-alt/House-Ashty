@@ -11,8 +11,9 @@ VIEWS_B = {
 }
 
 
-def scene_bath(exp, view):
-    reset(); ex = Export(exp, "bath"); P = variants.make("A"); o0 = bpy.data.objects.new("ноль", None); bpy.context.scene.collection.objects.link(o0)
+def scene_bath(exp, view, VS=None):
+    VS = VS or {"rest": ("rest", "steam"), "steam": ("steam",), "wash": ("wash",)}[view]
+    reset(); ex = Export(exp, "bath"); P = variants.make("C"); o0 = bpy.data.objects.new("ноль", None); bpy.context.scene.collection.objects.link(o0)
     lin = lambda u: outside.boards(f"липа{u}", o0, u, 2, .096, LINDEN, .003, .55, 2.6, .55)
     ceil = outside.boards("потолок", o0, 1, 0, .096, LINDEN, .003, .55, 2.6, .55); aspen = [wood("осина", variants.T("#D6BE99", "#E1CDAB", "#EBDBBE"), i, .55) for i in range(3)]
     dark = [wood("термолипа", variants.T("#6B4A30", "#825D3E", "#96704D"), i, .6) for i in range(3)]; rooms = ("Комната отдыха", "Парная", "Моечная", "Туалет")
@@ -56,7 +57,7 @@ def scene_bath(exp, view):
     for y, m in ((.72, P["towels"][0]), (1.02, P["towels"][1])): towel(P, m, .34, .8).place(-1.585, y, 270, 1.62)
     # парная
     I3 = .015
-    if view == "steam" or view == "rest":
+    if "steam" in VS:
         panel("п1", (.25, .1, 0), (.25 + I3, 1.75, H), lin(1)); panel("п2", (.25, 1.75 - I3, 0), (2.75, 1.75, H), lin(0)); panel("п3", (2.75 - I3, -.25, 0), (2.75, 1.75, H), lin(1)); panel("п4", (1.35, -.25, 0), (2.75, -.25 + I3, H), lin(0))
         s = Item("печь-каменка"); X, Y = .775, .975; s.box(.5, .5, .5, X, Y, .05, P["stove"], .008)
         for i in range(9): [s.box(.012, .56, .012, X + q * .275, Y, .08 + i * .1, st, .002) for q in (-1, 1)]; [s.box(.56, .012, .012, X, Y + q * .275, .08 + i * .1, st, .002) for q in (-1, 1)]
@@ -76,15 +77,16 @@ def scene_bath(exp, view):
         for i in range(90): a, r = rr.uniform(0, 6.28), rr.uniform(.0, .13); V.cushion(.05, .08, .004, 2.35 + r * math.cos(a) * .6, .55 + rr.uniform(0, .33), 1.055 + rr.uniform(0, .07), lf, rot=(rr.uniform(-.5, .5), rr.uniform(-.5, .5), rr.uniform(-.5, .5)), p=2, n=5)
         V.cyl(.022, .28, 2.35, .42, 0, P["bark"], rot=(math.pi / 2, 0, 0)); V.parts[-1].location.z = 1.08; [V.box(.36, .3, .012, 2.4, 1.35, 1.055, P["towels"][0], .005)]
         lamp = Item("светильник"); lamp.box(.2, .06, .12, 2.6, 1.7, 1.85, P["spot_body"], .02); lamp.box(.16, .01, .08, 2.6, 1.665, 1.87, P["bulb"], .004)
-    if view == "wash":
+    if "wash" in VS:
         wt = tiles("плитка бани", hexc("#D9D2C4"), .3, .6, hexc("#B7B0A2"), .003, .4, .04, u=0, stone=.12); wt1 = tiles("плитка бани1", hexc("#D9D2C4"), .3, .6, hexc("#B7B0A2"), .003, .4, .04, u=1, stone=.12)
         panel("м1", (.25, -1.75, 0), (1.94, -1.742, H), wt); panel("м2", (1.94, -1.75, 0), (2.56, -1.742, 1.48), wt); panel("м3", (2.56, -1.75, 0), (2.75, -1.742, H), wt); panel("м4", (2.742, -1.75, 0), (2.75, -.35, H), wt1); panel("м5", (1.35, -.358, 0), (2.75, -.35, H), wt)
         s = Item("душ"); s.box(.88, .88, .02, 2.3, -1.3, 0, P["tray"], .005); s.box(.008, .8, 1.9, 1.86, -1.33, .02, P["shower_glass"], 0); s.box(.02, .02, 1.9, 1.86, -.92, .02, bl, .002); s.box(.02, .82, .02, 1.86, -1.33, 1.92, bl, .002); s.rod((2.45, -1.7, 1.), (2.45, -1.7, 2.05), .01, bl); s.rod((2.45, -1.7, 2.05), (2.45, -1.42, 2.05), .01, bl); s.cyl(.1, .012, 2.45, -1.42, 2.03, bl); s.rod((2.33, -1.69, 1.05), (2.57, -1.69, 1.05), .02, bl)
         bk = Item("обливное ведро"); bk.cyl(.17, .3, 2.2, -1.0, 1.72, dark, r2=.2, b=.004); [bk.lathe([(.176 + z * .1, 0), (.182 + z * .1, 0), (.184 + z * .1, .02), (.178 + z * .1, .02)], 2.2, -1.0, 1.72 + z, bl) for z in (.04, .22)]; [bk.box(.02, .02, .3, 2.2 + q * .22, -1.0, 1.85, st, .002) for q in (-1, 1)]; bk.box(.5, .04, .03, 2.2, -1., 2.14, st, .003); bk.rod((2.2, -.86, 1.75), (2.2, -.84, 1.2), .004, P["linen"])
         t2 = t; bench(1.4, -1.55, .72, .34); b = Item("бойлер"); b.box(.42, .34, .62, 1.4, -1.57, 1.32, P["washer"], .06, seg=5); towel(P, P["towels"][0], .36, .75).place(1.6, -.375, 180, 1.62); towel(P, P["towels"][1], .36, .7).place(2.02, -.375, 180, 1.62); x = Item("крючки"); x.box(.95, .02, .08, 1.8, -.37, 1.62, aspen, .003)
-    for x, y in {"rest": ((-2.2, -.3), (-.5, .3), (-.6, -1.2)), "steam": (), "wash": ((1.0, -1.05), (2.2, -.7))}[view]: spot(P).place(x, y, 0, H)
-    if view != "rest":
+    for x, y in ((-2.2, -.3), (-.5, .3), (-.6, -1.2), (1.0, -1.05), (2.2, -.7)) if len(VS) > 2 else {"rest": ((-2.2, -.3), (-.5, .3), (-.6, -1.2)), "steam": (), "wash": ((1.0, -1.05), (2.2, -.7))}[view]: spot(P).place(x, y, 0, H)
+    if view != "rest" and len(VS) < 3:
         l = bpy.data.lights.new("л", "AREA"); l.size = .6; l.energy = 20 if view == "steam" else 40; l.color = (1, .76, .5) if view == "steam" else (1, .87, .72); o = bpy.data.objects.new("л", l); bpy.context.scene.collection.objects.link(o); o.location = (1.4, .6 if view == "steam" else -1., 2.22); o.visible_camera = False; o.visible_glossy = False
+    return P
 
 
 if __name__ == "__main__":

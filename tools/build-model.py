@@ -4,16 +4,26 @@
 → model/dom-v-ashty-v2.html (один файл, работает без интернета)."""
 import pathlib
 
+import json
+
+import house_v3
+import item_info
 import model_fixes
 
 root = pathlib.Path(__file__).resolve().parent.parent
 src = (root / "model/dom-v-ashty.html").read_text(encoding="utf-8")
+model_fixes.FIXES += house_v3.FIXES_HOUSE
 src = model_fixes.apply(src)
 layer = (root / "tools/visual-upgrade.js").read_text(encoding="utf-8")
 cars = (root / "tools/cars-upgrade.js").read_text(encoding="utf-8")
 cars = cars.replace("__CARS_JSON__", (root / "tools/assets/cars.json").read_text(encoding="utf-8"))
-assert "</script" not in (layer + cars).lower()
-block = "\n<script>\n" + layer + "</script>\n<script>\n" + cars + "</script>\n"
+inside = (root / "tools/interior-upgrade.js").read_text(encoding="utf-8")
+for part in ("house", "bath"):
+    inside = inside.replace(f"__INTERIOR_{part.upper()}__", (root / f"tools/assets/interior-{part}.json").read_text(encoding="utf-8"))
+inside = inside.replace("__ITEM_INFO__", json.dumps(item_info.info(), ensure_ascii=False))
+layers = [layer, cars, inside]   # порядок важен: каждый слой опирается на предыдущие
+assert not any("</script" in x.lower() for x in layers)
+block = "".join("\n<script>\n" + x + "</script>" for x in layers) + "\n"
 i = src.lower().rfind("</script>") + len("</script>")
 out = src[:i] + block + src[i:]
 dst = root / "model/dom-v-ashty-v2.html"
