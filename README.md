@@ -9,6 +9,7 @@
 - `model/dom-v-ashty.html` — исходная модель владельца, не меняем.
 - `docs/audit.md` — аудит: что исправлено и что решить владельцу; отчёты ролей — `docs/audit/`.
 - **`interiors/index.html` — дизайн-проект**: три варианта отделки и мебели, рендеры, чертежи, бюджет, список покупок.
+  Для печати: `interiors/dizayn-proekt.pdf`, A4 (сборка: `NODE_PATH=$(npm root -g) node tools/render/pdf.cjs`).
   Рядом `мебель.md` (подбор с ценами), `products.json`, `plans/` (SVG), `renders/`.
 - `docs/genplan.md` и `docs/genplan.svg` — проверка логики участка: подъезд, тропы, зоны, вода, предложения.
 - `schedule/stroika-vdvoem.md` — стройка вдвоём: этапы, сроки, веса, наём.
