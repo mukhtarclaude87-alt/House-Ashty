@@ -61,7 +61,7 @@
         const s = tone[k] * (1 - m.stone * clamp((b - 0.42) * 2.6)) * (0.97 + 0.06 * b); return C.map((c, q) => lerp(G[q] * (0.92 + 0.16 * b), c * s, t));
       }), nx * m.w, ny * m.h];
     },
-    plaster(m) { noise(); const p = m.patch || 0.02, s = field(N, N, 24, 40, 3, 21); return [canvas(N, N, (x, y) => { const i = y * N + x, v = 235 * (1 - p * 1.3 * (clamp((blot[i] - 0.3) * 2.4) - 0.5)) * (0.985 + 0.05 * (s[i] - 0.5)); return [v, v, v]; }), 1.7, 1.7]; },
+    plaster(m) { noise(); const p = (m.patch || 0.02) * 0.45, s = field(N, N, 24, 40, 3, 21); return [canvas(N, N, (x, y) => { const i = y * N + x, v = 235 * (1 - p * 1.3 * (clamp((blot[i] - 0.3) * 2.4) - 0.5)) * (0.985 + 0.05 * (s[i] - 0.5)); return [v, v, v]; }), 1.7, 1.7]; },
     fabric(m) { const n = field(256, 256, 60, 60, 2, 3), q = m.coarse ? 24 : 48; return [canvas(256, 256, (x, y) => { const a = Math.sin(x / 256 * q * 6.2832), b = Math.sin(y / 256 * q * 6.2832), v = 205 + 22 * (((x / 256 * q * 2 | 0) + (y / 256 * q * 2 | 0)) % 2 ? a : b) + 60 * (n[y * 256 + x] - 0.5); return [v, v, v]; }), m.coarse ? 0.09 : 0.11, m.coarse ? 0.09 : 0.11]; },
   };
   const TINTED = { plaster: 1.09, fabric: 1.22 };
@@ -92,7 +92,7 @@
       let f = s.fragmentShader.replace('#include <common>', `#include <common>
         varying vec3 vP; varying vec3 vNl; uniform float uDay; uniform float uLamp; uniform vec2 uR; uniform sampler2D uT; uniform vec2 uS;
         ${lm ? 'varying vec2 vLm; uniform sampler2D uLd; uniform sampler2D uLl;' : 'varying vec3 vDay; varying vec3 vLam;'} ${img ? 'varying vec2 vUv2;' : ''}
-        vec3 bakedLight() { ${lm ? 'vec3 d = texture2D(uLd, vLm).rgb, l = texture2D(uLl, vLm).rgb; d *= d; l *= l;' : 'vec3 d = vDay, l = vLam;'} return d * uR.x * uDay + l * uR.y * uLamp; }
+        vec3 bakedLight() { ${lm ? 'vec3 d = texture2D(uLd, vLm).rgb, l = texture2D(uLl, vLm).rgb; d *= d; l *= l;' : 'vec3 d = vDay, l = vLam;'} return d * vec3(1.05, .98, 1.) * uR.x * uDay + l * uR.y * uLamp; }
         vec2 pick(vec3 p) { vec3 a = abs(vNl); int n = a.z > .7 ? 2 : a.x > a.y ? 0 : 1; if (a.x < .71 && a.y < .71 && a.z > .5) n = 2;
           ${ax === undefined || ax === '' ? 'return n == 2 ? p.xy : n == 0 ? p.yz : p.xz;'
     : ['return n == 0 ? p.yz : n == 1 ? p.xz : p.xy;', 'return n == 1 ? p.xz : n == 0 ? p.yz : p.yx;', 'return n == 2 ? p.xy : n == 0 ? p.zy : p.zx;'][ax]} }
@@ -130,8 +130,11 @@
     const root = scene.getObjectByName(rootName), storey = root.getObjectByName('storey0');
     let planes = null; storey.traverse((o) => { if (!planes && o.isMesh && !o.userData.isLabel) planes = [].concat(o.material)[0].clippingPlanes; });
     // прежняя условная мебель и отделка
-    storey.traverse((o) => { if (o.isMesh && !o.userData.isLabel && !/^labels/.test(o.parent?.name || '')) { const m = [].concat(o.material)[0], c = m.color, wall = c && !o.userData.info && o.parent?.name !== 'ceiling' && c.r > 0.3 && !(Math.abs(c.r - 0.89) < 0.012 && Math.abs(c.b - 0.83) < 0.012); if (!wall) o.visible = false; } });
-    const lum = D.rooms.map(() => [0, 0, 0]);   // средний свет в комнатах: день, лампы
+    for (const o of storey.children) {
+      if (/^labels/.test(o.name)) continue; const c = o.isMesh && !o.userData.info && [].concat(o.material)[0].color, wall = c && c.r > 0.3 && !(Math.abs(c.r - 0.89) < 0.012 && Math.abs(c.b - 0.83) < 0.012);
+      if (!wall) o.visible = false;   // только верхний уровень: режим «Стройка» показывает печь и сантехнику на своих шагах
+    }
+    const lum = D.lum;   // свет на стенах комнат: день, лампы (из bake.py)
     if (part === 'house') root.getObjectByName('terrace').traverse((o) => { if (o.isMesh && /^(Уличный стол|Стеллаж для дров|Кашпо)/.test(o.userData.info?.title || '')) { o.visible = false; o.userData.info = null; } });
     const G = new Group(); G.name = 'interior-new'; G.position.y = FFL;
     for (const g of D.meshes) {
@@ -141,7 +144,6 @@
       const mix = (rs, d, T) => { const a = rs.map((r) => get(r, T.BYTES_PER_ELEMENT, T)), o = new T(n * d); for (let i = 0; i < n; i++) for (let k = 0; k < d; k++) o[i * d + k] = a[k][i]; return new Attr(o, d, true); };
       if (g.lm) geo.setAttribute('aLm', mix(g.lm, 2, Uint16Array));
       if (g.l) { geo.setAttribute('aDay', mix(g.l[0], 3, Uint8Array)); geo.setAttribute('aLamp', mix(g.l[1], 3, Uint8Array)); }
-      if (g.l) { const d = geo.attributes.aDay.array, l = geo.attributes.aLamp.array, sq = (a, i, k) => k * (0.3 * a[i] ** 2 + 0.6 * a[i + 1] ** 2 + 0.1 * a[i + 2] ** 2) / 65025; for (let i = 0; i < n; i += 7) { const z = P[3 * i + 1]; if (z < 0.1 || z > 2.2) continue; const j = D.rooms.findIndex((r) => inPoly(P[3 * i], -P[3 * i + 2], r)); if (j >= 0) { lum[j][0] += sq(d, 3 * i, D.range[0]); lum[j][1] += sq(l, 3 * i, D.range[1]); lum[j][2]++; } } }
       if (g.uv) geo.setAttribute('aUv', mix(g.uv, 2, Uint16Array));
       const ix = get(g.i, 4, Int32Array); let s = 0; const I = n < 65536 ? new Uint16Array(ix.length) : new Uint32Array(ix.length); for (let i = 0; i < ix.length; i++) I[i] = s += ix[i];
       geo.setIndex(new Attr(I, 1));
@@ -159,7 +161,6 @@
     }
     if (part === 'house') solid.push([1.35, 1.85, 2.25, 2.75]);
     storey.add(G);
-    for (const q of lum) { q[0] /= q[2] || 1; q[1] /= q[2] || 1; }
     return { D, root, G, solid, FFL, lum };
   };
 
@@ -170,9 +171,9 @@
   const roomLight = () => { if (!cur || outdoor()) return null; const p = parts[cur.part], i = p.D.rooms.findIndex((r) => inPoly(pos[0], pos[1], r)); if (i >= 0) cur.lum = p.lum[i]; return cur.lum; };
   const expose = (k = 1) => {   // глаз привыкает к яркости комнаты
     if (!inside || !cur) return; const q = roomLight(); if (!q) { window.__visual?.refresh(); return; }
-    const L = q[0] * uni.uDay.value + q[1] * uni.uLamp.value, e = clamp(Math.pow(KEY_LIGHT / Math.max(L, 1e-4), 0.75), 0.55, 5); renderer.toneMappingExposure = lerp(renderer.toneMappingExposure, e, k);
+    const L = q[0] * uni.uDay.value + q[1] * uni.uLamp.value, e = clamp(Math.pow(KEY_LIGHT / Math.max(L, 1e-4), 0.75), 0.55, 7); renderer.toneMappingExposure = lerp(renderer.toneMappingExposure, e, k);
   };
-  const KEY_LIGHT = 0.4;
+  const KEY_LIGHT = 0.8;
   const relight = () => {
     const s = clamp((sunLight.intensity - 0.15) / 2.6), q = inside ? roomLight() : null, dim = q && q[0] * s < 0.02, on = lamps ?? (s < 0.55 || dim || (!inside && ['plan', 'layers', 'eng'].includes(state.mode)));
     uni.uDay.value = 3.1 * (0.02 + 0.98 * s); uni.uLamp.value = on ? 0.95 : 0;
@@ -182,33 +183,35 @@
 
   // ───── режим «Внутри» ─────
   const SPOTS = [
-    ['Гостиная', 'house', 1.9, 0.5, -5, -2.4], ['Печь', 'house', -3.3, 0.05, 1.9, -1.9], ['Кухня', 'house', -2.7, -0.6, -2.35, 2.7], ['Стол', 'house', -2.9, -0.2, -5.3, -1.9], ['Тамбур', 'house', -5.95, 1.1, -4.2, 2.1],
-    ['Спальня', 'house', 2.75, -2.35, 5.4, -0.9], ['Детская', 'house', 2.75, 0.8, 6.1, 1.6], ['Душ', 'house', 1.75, 1.3, 1.15, 2.7], ['Туалет', 'house', 0.12, 1.25, 0, 2.7], ['Терраса', 'house', -9.6, -2.2, -6.2, 1.2],
-    ['Баня', 'bath', -2.45, -0.55, 0.1, 0.4], ['Парная', 'bath', 0.55, 0.0, 2.6, 1.1], ['Моечная', 'bath', 0.6, -0.65, 2.6, -1.5],
+    ['Гостиная', 'house', 1.9, 0.5, -5, -2.4], ['Печь', 'house', -3.3, 0.05, 1.9, -1.9], ['Кухня', 'house', -2.7, -0.6, -2.35, 2.7], ['Стол', 'house', -2.9, -0.2, -5.3, -1.9], ['Тамбур', 'house', -4.78, 1.22, -6.2, 1.85],
+    ['Спальня', 'house', 2.75, -2.35, 5.4, -0.9], ['Детская', 'house', 2.75, 0.8, 6.1, 1.6], ['Душ', 'house', 1.8, 1.08, 1.25, 2.7, -0.3], ['Туалет', 'house', 0.12, 0.86, 0, 2.7, -0.38], ['Терраса', 'house', -9.75, 1.45, -7.4, -1.2, -0.16],
+    ['Баня', 'bath', -1.25, 1.35, -0.55, -1.7, -0.14], ['Парная', 'bath', 0.55, 0.0, 2.6, 1.1], ['Моечная', 'bath', 0.55, -0.8, 2.6, -1.25, -0.25],
   ];
   const css = document.createElement('style'); css.textContent = `
     #ins{position:absolute;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom,0px));display:none;flex-direction:column;align-items:center;gap:8px;pointer-events:none;z-index:5}
     .ins #ins{display:flex} #ins>*{pointer-events:auto;max-width:calc(100vw - 24px)} #insRooms{display:flex;overflow-x:auto;scrollbar-width:none} #insRooms button{white-space:nowrap}
-    #insHint{font-size:12.5px;padding:5px 12px;border-radius:8px;transition:opacity .5s} #insFade{position:absolute;inset:0;background:#14100c;opacity:0;pointer-events:none;transition:opacity .28s;z-index:4;display:grid;place-items:center;color:#e9dcc6;font-size:15px}
+    #insLamp::before{content:'☀';margin-right:5px}#insHint{font-size:12.5px;padding:5px 12px;border-radius:8px;transition:opacity .5s} #insFade{position:absolute;inset:0;background:#14100c;opacity:0;pointer-events:none;transition:opacity .28s;z-index:4;display:grid;place-items:center;color:#e9dcc6;font-size:15px}
     #insFade.on{opacity:1} #insPad{position:absolute;left:22px;bottom:138px;width:104px;height:104px;border-radius:50%;display:none;z-index:6;touch-action:none;opacity:.85} #insPad i{position:absolute;left:32px;top:32px;width:40px;height:40px;border-radius:50%;background:var(--accent)}
     @media (pointer:coarse){.ins #insPad{display:block}} .ins .top .show,.ins #summary{display:none} .ins #labels{display:none}
+    @media (max-width:1240px) and (min-width:721px){.brand p{display:none}} @media (max-width:1010px) and (min-width:721px){.ins .top,.bld .top{display:none}.brand{margin-top:52px}}
     @media (max-width:720px){.ins .modes{bottom:calc(118px + env(safe-area-inset-bottom,0px))} .ins #ins{bottom:calc(10px + env(safe-area-inset-bottom,0px))} .ins #viewSeg{display:none} #insPad{bottom:190px} .ins #card{top:62px;bottom:auto}}`;
   document.head.append(css);
   const app = $('#app'), el = document.createElement('div'); el.id = 'ins';
   const touch = matchMedia('(pointer:coarse)').matches;
   el.innerHTML = `<div id="insHint" class="glass">${touch ? 'Проведите по экрану — осмотреться, круг слева — идти' : 'Мышь — осмотреться, W A S D или стрелки — идти. Клик по предмету — что это'}</div>
-    <div class="seg glass" id="insRooms" role="group" aria-label="Помещения">${SPOTS.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="false">${s[0]}</button>`).join('')}<button type="button" id="insLamp" aria-pressed="false">Свет</button></div>`;
+    <div class="seg glass" id="insRooms" role="group" aria-label="Помещения"><button type="button" id="insLamp" aria-pressed="false">Свет</button>${SPOTS.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="false">${s[0]}</button>`).join('')}</div>`;
   const fade = document.createElement('div'); fade.id = 'insFade'; const pad = document.createElement('div'); pad.id = 'insPad'; pad.className = 'glass'; pad.innerHTML = '<i></i>';
   app.append(fade, el, pad);
   const modeBtn = document.createElement('button'); modeBtn.type = 'button'; modeBtn.dataset.mode = 'inside'; modeBtn.setAttribute('aria-pressed', 'false'); modeBtn.textContent = 'Внутри';
   $('#modeSeg').insertBefore(modeBtn, $('#modeSeg').children[1]);
 
   const upd = controls.update, orig = { fov: camera.fov, near: camera.near };
+  const eye = new Vec3();
   let yaw = 0, pitch = 0, keys = {}, joy = [0, 0], tok = 0;
   const cam = () => {
     const p = parts[cur.part], r = p.root, e = new Vec3(pos[0], p.FFL + 1.6, -pos[1]).applyMatrix4(r.matrixWorld);
     const c = Math.cos(pitch), t = new Vec3(pos[0] + Math.cos(yaw) * c, p.FFL + 1.6 + Math.sin(pitch), -(pos[1] + Math.sin(yaw) * c)).applyMatrix4(r.matrixWorld);
-    camera.position.copy(e); camera.up.set(0, 1, 0); camera.lookAt(t); controls.target.copy(t); V.render();
+    eye.copy(e); camera.position.copy(e); camera.up.set(0, 1, 0); camera.lookAt(t); controls.target.copy(t); V.render();
   };
   const free = (x, y) => {
     const p = parts[cur.part], R = 0.2; if (cur.room === 'Терраса') return x > -9.9 && x < -6.9 && y > -2.7 && y < 2.7;
@@ -222,8 +225,9 @@
     fade.textContent = parts[s[1]] ? '' : 'Собираю интерьер…'; fade.classList.add('on'); controls.enabled = false;
     if (swap) V.setView(s[1] === 'bath' ? 'bath' : 'house');
     await Promise.all([ready, new Promise((r) => setTimeout(r, swap ? 960 : 300))]); if (my !== tok || !inside || !parts[s[1]]) { fade.classList.remove('on'); return; }
-    controls.update = () => false; cur = { part: s[1], room: s[0] }; pos = [s[2], s[3]]; yaw = Math.atan2(s[5] - s[3], s[4] - s[2]); pitch = -0.1;
+    controls.update = () => false; cur = { part: s[1], room: s[0] }; { const p = parts[s[1]], i = p.D.rooms.findIndex((r) => inPoly(s[2] * 0.5 + s[4] * 0.5, s[3] * 0.5 + s[5] * 0.5, r)); cur.lum = p.lum[i]; } pos = [s[2], s[3]]; yaw = Math.atan2(s[5] - s[3], s[4] - s[2]); pitch = s[6] ?? -0.1;
     camera.fov = camera.aspect < 0.8 ? 78 : camera.aspect < 1.3 ? 70 : 60; camera.near = 0.04; camera.updateProjectionMatrix(); lamps = null; relight(); cam();
+    if (swap) { const until = performance.now() + 6000, hold = () => { if (my !== tok || !inside) return; if (camera.position.distanceToSquared(eye) > 1e-6) cam(); if (performance.now() < until) requestAnimationFrame(hold); }; hold(); }   // на слабом телефоне облёт фасада ещё идёт
     document.querySelectorAll('#insRooms [data-i]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.i === i))); $(`#insRooms [data-i="${i}"]`).scrollIntoView({ block: 'nearest', inline: 'center' });
     $('#card').hidden = true; requestAnimationFrame(() => fade.classList.remove('on'));
   };

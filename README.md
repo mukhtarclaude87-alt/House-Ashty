@@ -5,16 +5,22 @@
 ## Состав
 
 - **`model/dom-v-ashty-v2.html` — рабочая 3D-модель** (открыть в браузере, интернет не нужен).
-  Режимы: фасад, планировка, план 2D, слои, каркас, инженерка; земляные работы; солнце, тени, времена года.
+  - **«Стройка»** — 22 шага: что делать, чем, как проверить, где легко ошибиться; 8 узлов крупно.
+  - **«Внутри»** — прогулка по дому, террасе и бане с мебелью; клик по предмету — размер и цена.
+  - Фасад, планировка, план 2D, слои, каркас, инженерка; земляные работы; солнце, тени, времена года.
 - `model/dom-v-ashty.html` — исходная модель владельца, не меняем.
 - `docs/audit.md` — аудит: что исправлено и что решить владельцу; отчёты ролей — `docs/audit/`.
 - **`interiors/index.html` — дизайн-проект**: три варианта отделки и мебели, рендеры, чертежи, бюджет, список покупок.
   Для печати: `interiors/dizayn-proekt.pdf`, A4 (сборка: `NODE_PATH=$(npm root -g) node tools/render/pdf.cjs`).
   Рядом `мебель.md` (подбор с ценами), `products.json`, `plans/` (SVG), `renders/`.
+- `docs/konstrukcii-v3.md` — каркас, утепление, отопление холодного дома с телефона; что подтвердить у специалистов.
+- `docs/plan-v3.md` — участок и дом по плану v3: координаты, уклоны, объёмы земли.
 - `docs/genplan.md` и `docs/genplan.svg` — проверка логики участка: подъезд, тропы, зоны, вода, предложения.
 - `schedule/stroika-vdvoem.md` — стройка вдвоём: этапы, сроки, веса, наём.
 
-Сборка v2: исходник + правки `tools/model_fixes.py` + участок по плану v3 `tools/site_v3.py` и `tools/site-upgrade.js` + графика `tools/visual-upgrade.js` + машины `tools/cars-upgrade.js`.
+Сборка v2: исходник + правки (`tools/model_fixes.py`, `house_v3.py`, `build_v3.py`, `site_v3.py`) + слои
+(`site-upgrade.js`, `visual-upgrade.js`, `cars-upgrade.js`, `interior-upgrade.js`, `stages-upgrade.js`).
+Тексты этапов — `tools/assets/stages.json`. Мебель и свет «Внутри» считает Blender: `tools/render/bake.py --part house|bath`.
 
 ```bash
 python3 tools/build-model.py && python3 tools/check-clearance.py
@@ -77,5 +83,5 @@ python3 tools/build-model.py && python3 tools/check-clearance.py
 - [ ] Смета (все работы и материалы)
 - [ ] Решения владельца из `docs/audit.md`, раздел 1
 - [x] Черновой график строительства (`schedule/`)
-- [ ] Интерьеры: отделка, цвета, свет
+- [x] Интерьеры: «Тёплый аул», мебель и свет в 3D-модели
 - [ ] Рабочие чертежи и узлы

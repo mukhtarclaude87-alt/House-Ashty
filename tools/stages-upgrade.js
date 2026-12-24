@@ -265,6 +265,7 @@
     st0.children.forEach((m) => {
       const t = titleOf(m), gt = m.geometry && m.geometry.type;
       if (/^labels/.test(m.name)) return show(m, false);
+      if (n === N) return show(m, wasOn(m));                                 // готовый дом: как в обычном виде, с мебелью
       if (m.name === 'ceiling') return show(m, at(no('terrasa')));
       if (m.name) return show(m, n === N && wasOn(m));                       // interior-new и другое от слоёв оформления
       if (gt === 'ShapeGeometry') { if (n === no('plitka') && t === own.userData.openRoom) show(m, false); else put(m, no('plitka'), 99, 0.28); return; }

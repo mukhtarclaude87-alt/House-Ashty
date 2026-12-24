@@ -19,6 +19,7 @@ VIEWS_X = {
 def scene_out(exp, key, view):
     reset(); ex = Export(exp); V = VIEWS_X[view]; outside.HAZE = 3. if V["sun"][0] > 0 else .035; outside.build(ex, "house-shed" if view != "bath" else "house-shed,house-bath", over=FACADE[key]); P = variants.make(key)
     if view in ("day", "river", "evening"): finishes(P); living(P); bedroom(P)
+    if view in ("day", "river", "evening", "terrace"): import terrace; terrace.terrace(P)
     if V["lit"]:
         for x, y, e in ((-4.6, -1.1, 90), (-1.2, -.6, 90), (.9, -1.4, 60), (4.2, -1.2, 70), (-5.1, 1.6, 40)) if view == "evening" else ():
             point(x, y, 2.35, e)

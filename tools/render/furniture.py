@@ -364,6 +364,7 @@ def logs(P, w=.42, h=.42, d=.3, seed=1):
     for a in (-1, 1):
         for b in (-1, 1): it.box(.016, .016, h + .1, a * (w / 2 + .02), b * d * .4, 0, s, .002)
         it.box(.016, d * .8, .016, a * (w / 2 + .02), 0, .0, s, .002)
+    bpy.context.view_layer.update()   # иначе place() не увидит высоту рядов
     it.box(w + .05, .016, .016, 0, d * .4, 0, s, .002); it.box(w + .05, .016, .016, 0, -d * .4, 0, s, .002); return it
 
 
@@ -586,7 +587,7 @@ def toilet(P):
     def loft(rings, mat, cap=True):
         n = len(rings[0]); V = [tuple(p) for r in rings for p in r]; F = [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for i in range(len(rings) - 1) for j in range(n)]
         if cap: F += [tuple(range(n))[::-1], tuple(range((len(rings) - 1) * n, len(rings) * n))]
-        me = bpy.data.meshes.new("унитаз"); me.from_pydata(V, [], F); me.update(); o = it.add(me, mat); it.shade(o); return o
+        me = bpy.data.meshes.new("унитаз"); me.from_pydata(V, [], [f[::-1] for f in F]); me.update(); o = it.add(me, mat); it.shade(o); return o
     loft([ring(.19, .3, -.08, .1), ring(.24, .4, -.05, .14), ring(.31, .46, -.02, .24), ring(.355, .51, 0, .36), ring(.36, .52, 0, .4)], c); loft([ring(.365, .52, 0, .403), ring(.368, .525, 0, .41), ring(.365, .52, 0, .43), ring(.34, .49, 0, .436)], c)
     return it
 

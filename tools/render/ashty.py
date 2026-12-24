@@ -88,7 +88,7 @@ class Export:
         self.meta = json.load(open(os.path.join(folder, "scene.json"), encoding="utf-8"))
         self.bin = np.fromfile(os.path.join(folder, "scene.bin"), np.uint8)
         self.house, self.bath = self.meta["house"], self.meta["bath"]
-        cars = sum(1 for m in self.meta["mats"] if (m.get("name") or "").startswith("car-")); self.off = cars - 15 if cars else 0   # номера материалов после машин сдвинуты: раньше на машины шло 15
+        cars = sum(1 for m in self.meta["mats"] if (m.get("name") or "").startswith("car-")); w = [e['mat'][0] for e in self.meta['meshes'] if e['info'] == 'Наружная стена' and e['path'].startswith('house-bath')]; self.off = w[0] - 117 if w else cars - 15 if cars else 0   # номера материалов после машин сдвинуты: раньше на машины шло 15
         root = np.array(self.meta["root"]).reshape(4, 4).T
         R = Matrix(root.tolist())
         # ноль — чистый пол дома

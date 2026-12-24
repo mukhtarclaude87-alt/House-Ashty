@@ -325,7 +325,7 @@ def probes(R, obs):
     bvh = BVHTree.FromPolygons(P.tolist(), T.tolist()); bad = np.zeros(n, bool)
     for i in range(n):
         h = bvh.ray_cast(Vector(C[i]), Vector(N[i]), .4)
-        if h[0] is not None and (h[3] < .006 or Vector(N[i]).dot(h[1]) > .05): bad[i] = True   # вплотную к детали или внутри неё
+        if h[0] is not None and (h[3] < .03 or Vector(N[i]).dot(h[1]) > .05): bad[i] = True   # вплотную к детали или внутри неё
     print("пробы", n, "закрыто", int(bad.sum()), flush=True); return o, keys, off, bad, T
 
 
@@ -338,7 +338,7 @@ def fill_hidden(c, bad, T, P, N):
     return c
 
 
-def run_bake(lm, shell, obs, spp, R):
+def run_bake(lm, shell, obs, spp, R, old=None):
     s = bpy.context.scene; s.render.engine = "CYCLES"; s.cycles.device = "CPU"; s.cycles.samples = spp; s.cycles.max_bounces = 7; s.cycles.diffuse_bounces = 7; s.cycles.use_denoising = False; s.cycles.sample_clamp_indirect = 4; s.cycles.use_adaptive_sampling = False; bk = s.render.bake; bk.use_pass_direct = bk.use_pass_indirect = True; bk.use_pass_color = False; bk.margin = 3
     im = bpy.data.images.new("lm", *lm.size, float_buffer=True)
     real = list(shell.data.materials)
@@ -346,8 +346,9 @@ def run_bake(lm, shell, obs, spp, R):
     for m in shell.data.materials:
         t = m.node_tree.nodes.new("ShaderNodeTexImage"); t.image = im; m.node_tree.nodes.active = t; [setattr(n, "select", n == t) for n in m.node_tree.nodes]
     sel = lambda o: ([x.select_set(False) for x in bpy.context.selected_objects], o.select_set(True), setattr(bpy.context.view_layer, "objects", None) if False else setattr(bpy.context.view_layer.objects, "active", o))
-    t = time.time(); sel(shell); bpy.ops.object.bake(type="DIFFUSE", target="IMAGE_TEXTURES", use_clear=True); print("карта", round(time.time() - t), "с", flush=True)
+    t = time.time(); sel(shell); old is None and bpy.ops.object.bake(type="DIFFUSE", target="IMAGE_TEXTURES", use_clear=True); print("карта", round(time.time() - t), "с", flush=True)
     img = np.zeros(lm.size[0] * lm.size[1] * 4, np.float32); im.pixels.foreach_get(img); print('нечисел', np.isnan(img).sum()); img = np.nan_to_num(img.reshape(lm.size[1], lm.size[0], 4)[..., :3], posinf=0.); res = {}
+    if old is not None: img = old
     o, keys, off, bad, T = probes(R, obs); t = time.time(); s.cycles.samples = max(4, round(spp / 1.5)); sel(o); bpy.ops.object.bake(type="DIFFUSE", target="VERTEX_COLORS"); n = len(o.data.vertices); print("вершины", n // 3, round(time.time() - t), "с", flush=True)
     c = np.zeros(n * 4, np.float32); o.data.color_attributes[0].data.foreach_get("color", c); c = np.nan_to_num(c, posinf=0.).reshape(-1, 3, 4)[..., :3].mean(1)
     P = np.concatenate([R[k]["P"] for k in keys]); N = np.concatenate([R[k]["N"] for k in keys]); c = fill_hidden(c, bad, T, P, N)
@@ -361,8 +362,30 @@ def smooth_vertices(R, res, rad=.05):
     for k, c in res.items():
         P, N = R[k]["P"], R[k]["N"]; n = len(P); kd = kdtree.KDTree(n); [kd.insert(p, i) for i, p in enumerate(P.tolist())]; kd.balance(); o = c.copy()
         for i in range(n):
-            q = [j for _, j, _ in kd.find_n(P[i], 7) if (P[j] - P[i]) @ (P[j] - P[i]) < rad * rad and N[j] @ N[i] > .8]; o[i] = np.median(c[q], 0) if len(q) > 3 else c[q].mean(0) if q else c[i]
-        res[k] = o
+            near = kd.find_n(P[i], 14); q = [j for _, j, d in near if d < rad and N[j] @ N[i] > .8]
+            o[i] = np.median(c[q], 0) if len(q) > 3 else c[q].mean(0) if q else c[i]
+        res[k] = flat_fit(P, N, o, kd)
+
+
+def flat_fit(P, N, c, kd):
+    """Щиты с редкой сеткой (дверцы, шторы): отдельные точки попадают в щели и дают пятна.
+    Свет на них — плавный наклон, подобранный по всем точкам плоскости с отбрасыванием выбросов."""
+    n = len(P); cell = np.round(P / .04).astype(int); plane = {}; o = c.copy(); done = np.zeros(n, bool)
+    for i in range(n): plane.setdefault((tuple(np.round(N[i], 1) + 0.), round(float(P[i] @ N[i]) / .03)), []).append(i)
+    for (nv, _), ids in plane.items():
+        if max(abs(x) for x in nv) < .95: continue
+        ids = np.array(ids); _, u = np.unique(cell[ids], axis=0, return_index=True); q = ids[u]
+        if len(q) < 6: continue
+        D = np.linalg.norm(P[q][:, None] - P[q][None], axis=2)
+        sparse = ((D < .13).sum(1) < 6); near = {tuple(cell[a]): k for k, a in enumerate(q)}
+        for k in np.flatnonzero(sparse):
+            m = D[k] < .75
+            if m.sum() < 6: continue
+            X = np.c_[np.ones(m.sum()), P[q[m]] - P[q[k]]]; g = np.exp(-(D[k][m] / .35) ** 2); Y = c[q[m]]; L = Y.mean(1); r = np.abs(L - np.median(L)); w = g / (1 + (r / (np.median(r) + 1e-6)) ** 2)
+            for _ in range(4):
+                W = w[:, None]; A = X.T @ (X * W) + np.diag([1e-6, .02, .02, .02]) * w.sum(); B = np.linalg.solve(A, X.T @ (Y * W)); r = np.abs(Y - X @ B).mean(1); w = g / (1 + (r / (np.median(r) + 1e-6)) ** 2)
+            v = np.clip(B[0], Y.min(0), Y.max(0)); same = ids[(cell[ids] == cell[q[k]]).all(1)]; o[same] = v
+    return o
 
 
 def oidn(img):
@@ -414,7 +437,7 @@ def jpeg(arr, q=88):
 
 
 def main():
-    a = argparse.ArgumentParser(); a.add_argument("--part", default="house"); a.add_argument("--spp", type=int, default=160); a.add_argument("--dry", action="store_true"); a.add_argument("--out"); a.add_argument("--cache"); a.add_argument("--pass", dest="ps", default="both"); A = a.parse_args(); t0 = time.time(); lm = LM()
+    a = argparse.ArgumentParser(); a.add_argument("--part", default="house"); a.add_argument("--spp", type=int, default=160); a.add_argument("--dry", action="store_true"); a.add_argument("--out"); a.add_argument("--cache"); a.add_argument("--verts", action="store_true"); a.add_argument("--pass", dest="ps", default="both"); A = a.parse_args(); t0 = time.time(); lm = LM()
     if A.part == "house":
         ashty.reset(); P = variants.make("C"); interior.VIEW = "bake"; S = house_spec(P)
         interior.finishes(P); [f(P) for f in (interior.living, interior.bedroom, interior.kids, interior.hall, interior.shower_room, interior.wc, terrace.terrace)]
@@ -439,9 +462,11 @@ def main():
     for lamp in ((0, 1) if A.ps == "both" else (int(A.ps),)):
         before = set(bpy.data.objects); obs = light_scene(S, R, lamp); 
         raw = A.cache and f"{A.cache}/{A.part}-{lamp}-{A.spp}.npz"; n = sum(len(g["P"]) for g in R.values())
-        if raw and os.path.exists(raw) and (z := np.load(raw, allow_pickle=True))["n"] == n: img, res = z["img"], z["res"].item()
+        z = np.load(raw, allow_pickle=True) if raw and os.path.exists(raw) and not A.verts else None
+        if z and z["n"] == n: img, res = z["img"], z["res"].item()
         else:
-            img, res = run_bake(lm, shell, obs, A.spp, R)
+            old = np.load(raw)["img"] if A.verts else None   # --verts: карта стен из кэша, пересчитать только мебель
+            img, res = run_bake(lm, shell, obs, A.spp, R, old)
             if raw: np.savez(raw, img=img, res=np.array(res, dtype=object), n=n)
         smooth_vertices(R, res); L[lamp] = (smooth_map(lm, img), res)
         for o in set(bpy.data.objects) - before: bpy.data.objects.remove(o)
@@ -469,6 +494,21 @@ def main():
     for mi, m in enumerate(me.materials):
         fs = [p for p in me.polygons if p.material_index == mi]; ix = np.array([list(p.vertices) for p in fs]); P_ = co[ix.ravel()]; N_ = np.repeat(np.array([tuple(p.normal) for p in fs]), 4, 0); U_ = uv[np.array([list(p.loop_indices) for p in fs]).ravel()]; k = np.arange(len(fs))[:, None] * 4; T_ = np.concatenate([k + [0, 1, 2], k + [0, 2, 3]], 1).reshape(-1, 3)
         emit(m.name, "", P_, N_, T_, dict(lm=[put(np.round(U_[:, i] * 65535).astype(np.uint16)) for i in (0, 1)]))
+    # яркость комнат для привыкания глаза: медиана света по стенам, полу и потолку
+    J["lum"] = []; g = (np.arange(5) + .5) / 5
+    for r in S["rooms"]:
+        x0, y0 = np.min(r[0], 0); x1, y1 = np.max(r[0], 0); smp = []
+        for p in me.polygons:
+            c = np.array(p.center) + np.array(p.normal) * .03; ix = list(p.vertices); q = uv[list(p.loop_indices)]
+            if len(ix) != 4 or not (x0 < c[0] < x1 and y0 < c[1] < y1): continue
+            if (x1 - x0) * (y1 - y0) > 20 and not (c[1] < .9 or -3.8 < c[0] < -.55): continue
+            for a in g:
+                for b in g: t = (q[0] * (1 - a) + q[1] * a) * (1 - b) + (q[3] * (1 - a) + q[2] * a) * b; smp.append((t[0], t[1], p.area))
+        smp = np.array(smp); px = np.clip((smp[:, :2] * lm.size).astype(int), 0, np.array(lm.size) - 1); o = np.argsort(L[0][0][px[:, 1], px[:, 0]] @ (.3, .6, .1)); row = []
+        for l in (0, 1):
+            v = L[l][0][px[:, 1], px[:, 0]] @ np.array((.3, .6, .1)); o = np.argsort(v); w = np.cumsum(smp[o, 2]); row.append(round(float(v[o][np.searchsorted(w, w[-1] / 2)]), 4))
+        J["lum"].append(row)
+    print("яркость комнат", J["lum"])
     J["doors"] = [list(d) for d in S["doors"]]; J["rooms"] = [r[0] for r in S["rooms"]]; J["holes"] = [list(h) for h in S["holes"]]; J["H"] = S["H"]
     J["bin"] = b64(gzip.compress(bytes(blob), 9)); json.dump(J, open(out, "w"), ensure_ascii=False, separators=(",", ":")); print("готово", os.path.getsize(out) // 1024, "кБ, данные", len(blob) // 1024, "→", len(J["bin"]) // 1024, "кБ; диапазоны", ref, "всего", round(time.time() - t0), "с")
 

@@ -12,6 +12,7 @@ const model = path.resolve(__dirname, '../../model/dom-v-ashty-v2.html');
   p.on('pageerror', (e) => console.error('ОШИБКА', e.message));
   await p.goto('file://' + model, { waitUntil: 'commit' });
   await p.waitForFunction(() => window.__visual, null, { timeout: 60000 });
+  await p.waitForFunction(() => window.__interior, null, { timeout: 60000 }); await p.evaluate(() => window.__interior.ready);   // слой интерьера прячет старую мебель террасы
   await p.evaluate(() => document.querySelector('[data-season="summer"]').click());
   await p.waitForTimeout(800);
   const meta = await p.evaluate(() => {
@@ -27,7 +28,7 @@ const model = path.resolve(__dirname, '../../model/dom-v-ashty-v2.html');
     };
     const walk = (o, pathArr) => {
       const P = o.name ? [...pathArr, o.name] : pathArr;
-      if (/^(frame|layers|eng|eng-run)$/.test(o.name) || o.isSprite) return;
+      if (/^(frame|layers|eng|eng-run|interior-new|build-own|labels.*)$/.test(o.name) || o.isSprite) return;
       if (o.isMesh && o.geometry?.attributes?.position && !o.material.isShaderMaterial) {
         const g = o.geometry, e = { path: P.join('/'), vis: o.visible, info: o.userData.info?.title || o.parent?.userData?.info?.title || '', m: o.matrixWorld.toArray(), gtype: g.type, groups: g.groups.map((x) => [x.start, x.count, x.materialIndex]), mat: [].concat(o.material).map(mat) };
         const at = (n, f = Float32Array) => (g.attributes[n] ? push(g.attributes[n].isInterleavedBufferAttribute ? new f([]) : new f(g.attributes[n].array)) : null);
