@@ -502,6 +502,11 @@
   V.setGreen(state.green);
   document.querySelector('#seasonSeg')?.addEventListener('click', () => seasonal());
   document.querySelector('#sunRange')?.addEventListener('input', () => refresh());
+  // Фасад «Тёплого аула»: коричневый профлист (ориентир RAL 8025), тёмная доска
+  for (const k of ['house', 'bath', 'shed']) window.__viewer.state.built[k]?.root.traverse((m) => {
+    const t = m.isMesh ? m.userData.info?.title || m.parent?.userData?.info?.title || '' : ''; if (!/^(Наружная стена|Фасад к долине|Фронтон)/.test(t)) return;
+    for (const x of [].concat(m.material)) { const h = x.color.getHex(); if (h === 0xd7d3cb) x.color.set(0x79604c); else if (h === 0xffffff && x.map) x.color.set(0xc09a7c); }
+  });
   const ms = Math.round(performance.now() - t0);
   console.info(`Слой графики: ${ms} мс, травы ${grass?.count ?? 0}`);
   window.__visual = { ms, grass: grass?.count, refresh: seasonal, uniforms: uni };

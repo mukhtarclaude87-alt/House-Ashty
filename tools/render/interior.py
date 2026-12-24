@@ -166,6 +166,32 @@ def wc(P):
     for y in (1.35, 2.0): spot(P).place(.05, y, 0, 2.6)
 
 
+# ось, координата стены, проём от и до, высота, петля, куда открывается, стекло; те же двери в bake.py
+DOORS = [("x", -3.85, .7, 1.5, 2.05, 1, -1, 0), ("y", .95, -.3, .4, 2.05, 1, 1, 0), ("y", .95, 1.4, 2.1, 2.05, 1, 1, 0), ("x", 2.3, .1, .9, 2.05, -1, 1, 0), ("x", 2.3, -.9, -.1, 2.05, 1, 1, 0)]
+
+
+def door(P, A, C, lo, hi, h, hinge, swing, glazed, mat, leaf=True, ang=83):
+    it = Item("дверь"); W = hi - lo; T = .1; m = mat; hd = P["handle"]
+    def b(t, d, z, w, th, hh, mm, bv=.002): it.box(*((th, w) if A == "x" else (w, th)), hh, *((C + d, t) if A == "x" else (t, C + d)), z, mm, bv)
+    for s, q in ((-1, lo), (1, hi)):
+        b(q - s * .004, 0, 0, .012, T + .012, h, m)
+        for d in (-1, 1): b(q + s * .033, d * (T / 2 + .007), 0, .07, .014, h + .068, m, .003)
+    b((lo + hi) / 2, 0, h - .008, W, T + .012, .012, m)
+    for d in (-1, 1): b((lo + hi) / 2, d * (T / 2 + .007), h - .002, W, .014, .07, m, .003)
+    if not leaf: return
+    lf = Item("дверь"); w = W - .03; k = -hinge   # полотно вдоль местного x от петли
+    if glazed:
+        lf.box(w, .008, h - .03, w / 2, 0, .015, P["shower_glass"], 0); [lf.box(.04, .02, .08, .02, 0, z, P["black"], .002) for z in (.3, 1.5)]; lf.box(.03, .05, .35, w - .06, 0, .85, P["table_top"], .003)
+    else:
+        lf.box(w, .026, h - .025, w / 2, 0, .008, m, 0)
+        for x0, x1 in ((0, .1), (w - .1, w)): lf.box(x1 - x0, .04, h - .025, (x0 + x1) / 2, 0, .008, m, .002)
+        for z0, z1 in ((0, .16), (.92, 1.04), (h - .13, h - .018)): lf.box(w - .2, .04, z1 - z0, w / 2, 0, z0 + .008, m, .002)
+        for s in (-1, 1): lf.cyl(.024, .008, w - .055, s * .024, .985, hd, rot=(math.pi / 2, 0, 0)); lf.rod((w - .055, s * .02, 1.0), (w - .055, s * .055, 1.0), .008, hd); lf.rod((w - .05, s * .055, 1.0), (w - .17, s * .055, 1.0), .008, hd)
+    q = hi - .015 if hinge > 0 else lo + .015; ang = math.radians(ang)
+    base = Vector((0, k, 0)) if A == "x" else Vector((k, 0, 0)); out = Vector((swing, 0, 0)) if A == "x" else Vector((0, swing, 0)); d = base * math.cos(ang) + out * math.sin(ang)
+    P0 = (C + swing * (T / 2 + .012), q) if A == "x" else (q, C + swing * (T / 2 + .012)); lf.place(*P0, math.degrees(math.atan2(d.y, d.x)))
+
+
 ROOM = dict(living=living, kitchen=living, dining=living, stove=living, bed=bedroom, kids=kids, hall=hall, shower=shower_room, wc=wc)
 
 
@@ -181,8 +207,7 @@ def scene(exp, key, view):
         p = e["path"]
         if p.startswith("house-one") and "storey0" in p and "ceiling" not in p:
             if e["info"] in rooms: return False
-            if e["info"] == "Межкомнатная дверь" and view in ("bed", "kids", "shower", "wc"): return True   # открытая створка закрывает кадр
-            return not (e["info"] in ("", "Межкомнатная дверь") and e["mat"][0] in (24, 25))
+            return not (e["info"] == "" and e["mat"][0] == 24)   # двери ставим свои, как в 3D-модели
         if p.startswith(("house-shed", "house-bath")): return True
         return False
     mats = outside.Mats(ex)
@@ -203,7 +228,8 @@ def scene(exp, key, view):
         if o.type == "MESH" and o.name.startswith("house-one/interior") and any(m and m.name.startswith("дверь") for m in o.data.materials):
             z = min((o.matrix_world @ v.co).z for v in o.data.vertices)
             if abs(z - 2.07) < .006: o.matrix_world = Matrix.Translation((0, 0, -.004)) @ o.matrix_world
-    finishes(P); ROOM[view](P)
+    finishes(P); ROOM[view](P); shut = dict(kids=3, shower=2, wc=1).get(view)   # камера стоит в проёме: полотно закрыло бы кадр
+    for i, d in enumerate(DOORS): door(P, *d, P["table_top"], i != shut, 14 if i == 4 and view in ("stove", "living") else 83)
     if view in ("hall",): pass
     return P
 

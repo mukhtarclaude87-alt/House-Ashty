@@ -132,7 +132,7 @@
     // прежняя условная мебель и отделка
     for (const o of storey.children) {
       if (/^labels/.test(o.name)) continue; const c = o.isMesh && !o.userData.info && [].concat(o.material)[0].color, wall = c && c.r > 0.3 && !(Math.abs(c.r - 0.89) < 0.012 && Math.abs(c.b - 0.83) < 0.012);
-      if (!wall) o.visible = false;   // только верхний уровень: режим «Стройка» показывает печь и сантехнику на своих шагах
+      if (!wall) { if (o.visible) o.userData.hid = 1; o.visible = false; }   // только верхний уровень: режим «Стройка» показывает печь и сантехнику на своих шагах
     }
     const lum = D.lum;   // свет на стенах комнат: день, лампы (из bake.py)
     if (part === 'house') root.getObjectByName('terrace').traverse((o) => { if (o.isMesh && /^(Уличный стол|Стеллаж для дров|Кашпо)/.test(o.userData.info?.title || '')) { o.visible = false; o.userData.info = null; } });

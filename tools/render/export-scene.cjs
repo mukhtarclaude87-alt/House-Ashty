@@ -30,7 +30,7 @@ const model = path.resolve(__dirname, '../../model/dom-v-ashty-v2.html');
       const P = o.name ? [...pathArr, o.name] : pathArr;
       if (/^(frame|layers|eng|eng-run|interior-new|build-own|labels.*)$/.test(o.name) || o.isSprite) return;
       if (o.isMesh && o.geometry?.attributes?.position && !o.material.isShaderMaterial) {
-        const g = o.geometry, e = { path: P.join('/'), vis: o.visible, info: o.userData.info?.title || o.parent?.userData?.info?.title || '', m: o.matrixWorld.toArray(), gtype: g.type, groups: g.groups.map((x) => [x.start, x.count, x.materialIndex]), mat: [].concat(o.material).map(mat) };
+        const g = o.geometry, e = { path: P.join('/'), vis: o.visible || !!o.userData.hid, info: o.userData.info?.title || o.parent?.userData?.info?.title || '', m: o.matrixWorld.toArray(), gtype: g.type, groups: g.groups.map((x) => [x.start, x.count, x.materialIndex]), mat: [].concat(o.material).map(mat) };
         const at = (n, f = Float32Array) => (g.attributes[n] ? push(g.attributes[n].isInterleavedBufferAttribute ? new f([]) : new f(g.attributes[n].array)) : null);
         e.pos = at('position'); e.uv = at('uv'); e.nor = at('normal'); e.col = at('color'); e.colSize = g.attributes.color?.itemSize;
         e.idx = g.index ? push(new Uint32Array(g.index.array)) : null;

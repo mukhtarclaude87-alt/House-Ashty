@@ -135,7 +135,7 @@ class Mats:
         elif "Фасад к долине" in info or "Фронтон" in info: m = boards(n, ref, 1, 2, .14, self.over.get("wood", LARCH), .006, .55)
         elif info in ("Терраса", "Ступени", "") and im and grp == "terrace" or (im and "Настил" in info): m = boards(n, ref, 1, 0, .14, LARCH, .006, .6)
         elif im and any(w in info for w in ("стол", "Скамья", "Лестница", "Ступень", "Ширма")) and grp == "terrace": m = boards(n, ref, 1, 0, .09, LARCH, .003, .5)
-        elif info == "Наружная стена" and k in (9, 117 + self.ex.off): m = corrugated(n, ref, 0, hexc(self.over.get("wall", "#D7D3CB")), .115, .45, .05)
+        elif info == "Наружная стена" and col[0] > .4: m = corrugated(n, ref, 0, hexc(self.over.get("wall", "#D7D3CB")), .115, .45, .05)
         elif info == "Кровля" and col[0] < .1: m = principled(n, (.022, .025, .028), .38, .3)
         elif info.startswith("Обшивка"): m = corrugated(n, ref, 0, (.03, .034, .038), .115, .45, .2)
         elif "Солнечные" in info: m = self.solar(n, ref)

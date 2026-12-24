@@ -3,16 +3,20 @@ import argparse, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from interior import *
 
-FACADE = {"A": dict(wall="#D7D3CB"), "B": dict(wall="#3B3E41", wood=variants.BIRCH), "C": dict(wall="#8A6B52", wood=variants.T("#5A3C27", "#734E33", "#8A6243"))}
+FACADE = {"A": dict(wall="#D7D3CB"), "B": dict(wall="#3B3E41", wood=variants.BIRCH), "C": dict(wall="#6E5644", wood=variants.T("#5A3C27", "#734E33", "#8A6243"))}
 # камера, взгляд, объектив, (высота солнца, сторона), экспозиция, свет в доме
 VIEWS_X = {
-    "day":     dict(cam=(-17.5, -12.5, 1.6), look=(-1.5, 0, 1.2), lens=30, sun=(34, 236), ev=-2.3, lit=False),
-    "river":   dict(cam=(2., -21, 3.5), look=(-.5, 0, .9), lens=30, sun=(34, 236), ev=-2.3, lit=False),
+    "day":     dict(cam=(-17.5, -12.5, 1.6), look=(-1.5, 0, 1.2), lens=30, sun=(34, 236), ev=-2.55, lit=False),
+    "river":   dict(cam=(2., -21, 3.5), look=(-.5, 0, .9), lens=30, sun=(34, 236), ev=-2.55, lit=False),
     "evening": dict(cam=(-17.5, -12.5, 1.6), look=(-1.5, 0, 1.2), lens=30, sun=(-3.5, 300), ev=2.6, lit=True),
-    "terrace": dict(cam=(-7.2, 1.5, 1.5), look=(-9.7, -3.4, .55), lens=20, sun=(30, 215), ev=-1.9, lit=False),
+    "terrace": dict(cam=(-7.2, 1.5, 1.5), look=(-9.7, -3.4, .55), lens=20, sun=(30, 215), ev=-2.25, lit=False),
     "bath":    dict(cam=(9.2, -11.5, -1.2), look=(17.6, -4.2, -2.3), lens=30, sun=(-3., 300), ev=3.3, lit=True),
-    "cars":    dict(cam=(-31.8, 4.6, -2.55), look=(-23., .2, -3.25), lens=34, sun=(34, 236), ev=-2.3, lit=False),
-    "cars2":   dict(cam=(-16.4, 4.3, -1.55), look=(-23., .5, -3.4), lens=28, sun=(34, 200), ev=-2.3, lit=False),
+    "cars":    dict(cam=(-45.5, 25.5, 1.3), look=(-31., 13.5, -.3), lens=30, sun=(34, 236), ev=-2.55, lit=False),
+    "cars2":   dict(cam=(-43.0, 14.2, .35), look=(-34.8, 17.9, -.45), lens=30, sun=(34, 200), ev=-2.55, lit=False),
+    "alley":   dict(cam=(-26.6, 15.0, 1.0), look=(-9., 3., .5), lens=26, sun=(34, 236), ev=-2.55, lit=False),
+    "fire":    dict(cam=(-25.6, 10.4, .1), look=(-20.4, 7.4, -1.75), lens=24, sun=(30, 215), ev=-2.45, lit=False),
+    "play":    dict(cam=(-21.5, -5.2, -.9), look=(-14.2, .9, -2.0), lens=26, sun=(34, 236), ev=-2.55, lit=False),
+    "site":    dict(cam=(-50., -34., 24.), look=(-13., 3., -3.), lens=30, sun=(38, 236), ev=-2.55, lit=False),
 }
 
 

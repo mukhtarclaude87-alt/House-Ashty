@@ -157,25 +157,7 @@ def build(S, lm):
             it.box(*((.21, w) if A == "x" else (w, .21)), .03, c.x, c.y, z0 - .004, S["sill"], .003)
 
 
-def door(P, A, C, lo, hi, h, hinge, swing, glazed, mat):
-    it = F.Item("дверь"); W = hi - lo; T = .1; m = mat; hd = P["handle"]
-    def b(t, d, z, w, th, hh, mm, bv=.002): it.box(*((th, w) if A == "x" else (w, th)), hh, *((C + d, t) if A == "x" else (t, C + d)), z, mm, bv)
-    for s, q in ((-1, lo), (1, hi)):
-        b(q - s * .004, 0, 0, .012, T + .012, h, m)
-        for d in (-1, 1): b(q + s * .033, d * (T / 2 + .007), 0, .07, .014, h + .068, m, .003)
-    b((lo + hi) / 2, 0, h - .008, W, T + .012, .012, m)
-    for d in (-1, 1): b((lo + hi) / 2, d * (T / 2 + .007), h - .002, W, .014, .07, m, .003)
-    lf = F.Item("дверь"); w = W - .03; k = -hinge   # полотно вдоль местного x от петли
-    if glazed:
-        lf.box(w, .008, h - .03, w / 2, 0, .015, P["shower_glass"], 0); [lf.box(.04, .02, .08, .02, 0, z, P["black"], .002) for z in (.3, 1.5)]; lf.box(.03, .05, .35, w - .06, 0, .85, P["table_top"], .003)
-    else:
-        lf.box(w, .026, h - .025, w / 2, 0, .008, m, 0)
-        for x0, x1 in ((0, .1), (w - .1, w)): lf.box(x1 - x0, .04, h - .025, (x0 + x1) / 2, 0, .008, m, .002)
-        for z0, z1 in ((0, .16), (.92, 1.04), (h - .13, h - .018)): lf.box(w - .2, .04, z1 - z0, w / 2, 0, z0 + .008, m, .002)
-        for s in (-1, 1): lf.cyl(.024, .008, w - .055, s * .024, .985, hd, rot=(math.pi / 2, 0, 0)); lf.rod((w - .055, s * .02, 1.0), (w - .055, s * .055, 1.0), .008, hd); lf.rod((w - .05, s * .055, 1.0), (w - .17, s * .055, 1.0), .008, hd)
-    q = hi - .015 if hinge > 0 else lo + .015; ang = math.radians(83)
-    base = Vector((0, k, 0)) if A == "x" else Vector((k, 0, 0)); out = Vector((swing, 0, 0)) if A == "x" else Vector((0, swing, 0)); d = base * math.cos(ang) + out * math.sin(ang)
-    P0 = (C + swing * (T / 2 + .012), q) if A == "x" else (q, C + swing * (T / 2 + .012)); lf.place(*P0, math.degrees(math.atan2(d.y, d.x)))
+door = interior.door
 
 
 def visible(lo, hi, ax, side, bvh_scene, dg):
